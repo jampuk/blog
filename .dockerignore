@@ -3,8 +3,7 @@
 .gitignore
 .gitattributes
 
-# ── Lockfiles (never committed; builds always use `npm install`) ──────────────
-package-lock.json
+# ── Lockfiles: npm lockfile is copied for `npm ci`; other PMs ignored ──────────
 yarn.lock
 pnpm-lock.yaml
 bun.lockb

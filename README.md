@@ -111,7 +111,7 @@ Do not hand-edit generated `dist/` files or CMS upload binaries in `public/image
 - Use absolute URLs for header and footer links to `PUBLIC_WEBSITE_URL`.
 - Use standard hyphens (`-`), never long dashes or their HTML entities.
 - Keep secrets out of source files and logs. Declare environment variables with empty or dummy placeholders in `.env.example`.
-- Do not commit lockfiles; the remote build installs dependencies with `npm install`.
+- Commit `package-lock.json`; the remote build installs dependencies with `npm ci --ignore-scripts`. Dependency updates flow through Dependabot (`.github/dependabot.yml`).
 
 > **Remote-first workflow.** Dependency installation, builds, integration tests, and deployment run off-machine. Do not run local build, test, or development-server commands unless explicitly requested.
 
@@ -134,9 +134,55 @@ Local tooling is available only when explicitly requested:
 - Sveltia's **Work with Local Repository** mode is available at `http://localhost:4321/admin/index.html`. It requires a Chromium browser and a Git repository at the project root, but no proxy server.
 - The Docker Compose configuration serves a static production build through Astro preview on port `8088`, without a local Node toolchain.
 - The container has no volumes or HMR. Content changes require rebuilding the image.
-- Lockfiles are excluded by `.gitignore` and `.dockerignore`, so the image installs dependencies with `npm install`.
+- `package-lock.json` is committed; `.dockerignore` lets it into the image so the build installs dependencies with `npm ci --ignore-scripts`.
 
 </details>
+
+### Generate `package-lock.json` manually
+
+The lockfile must be committed and kept in sync with `package.json`; builds use `npm ci --ignore-scripts`, which fails if `package-lock.json` is missing or out of date. Regenerate it after changing `package.json`, then commit it. You don't need Node/npm locally.
+
+**With Docker (no local Node toolchain).** Run in the repo root. Bind-mounts the repo, writes `package-lock.json` back, creates no `node_modules`, and skips lifecycle scripts. Uses the same `node:24-alpine` image as the `Dockerfile`. (`docker compose run` will not work here - it builds the `Dockerfile` first, which needs the lockfile; use `docker run`.)
+
+```sh
+# PowerShell (Windows / Docker Desktop)
+docker run --rm -v "${PWD}:/app" -w /app node:24-alpine npm install --package-lock-only --ignore-scripts
+
+# bash / macOS / Linux
+docker run --rm -v "$PWD:/app" -w /app node:24-alpine npm install --package-lock-only --ignore-scripts
+```
+
+**With local Node 24 + npm.** Run in the repo root. `--package-lock-only` writes only the lockfile; plain `npm install` also installs `node_modules`. CI, Docker, and Cloudflare Pages then run `npm ci`, which uses the committed lockfile rather than regenerating it.
+
+```sh
+npm install --package-lock-only --ignore-scripts   # or simply: npm install
+```
+
+On Windows + Docker Desktop, ensure the drive/folder is shared with Docker. Commit `package-lock.json`; it is not git-ignored.
+
+### Run `npm audit` on a remote server via Docker (Option A)
+
+`npm audit` checks the dependency tree against registry advisories. It needs **outbound network** to `https://registry.npmjs.org`, a committed `package-lock.json`, and Node+npm; it does **not** need `node_modules`, and it can't run offline. No local Node is required on the remote server. It does not modify anything (use `npm audit fix` to rewrite the lockfile, then re-run `npm ci`).
+
+**Option A - one-off `docker run`.** Run in the repo root on the remote server. Unlike `docker compose run <build-service>`, this does **not** first build your `Dockerfile`, and unlike `docker exec` it doesn't need a running container. Uses `node:24-alpine`, the same image as the `Dockerfile`. `npm ci --ignore-scripts` first guarantees integrity + sync, then `npm audit`.
+
+```sh
+# bash on remote
+docker run --rm -v "$PWD:/app" -w /app node:24-alpine sh -c "npm ci --ignore-scripts --no-audit --no-fund && npm audit --omit=dev --audit-level=moderate"
+```
+
+```powershell
+# PowerShell on remote Windows
+docker run --rm -v "${PWD}:/app" -w /app node:24-alpine sh -c "npm ci --ignore-scripts --no-audit --no-fund && npm audit --omit=dev --audit-level=moderate"
+```
+
+**Minimal: audit straight off the committed lockfile (no install).**
+
+```sh
+docker run --rm -v "$PWD:/app" -w /app node:24-alpine npm audit --omit=dev --audit-level=moderate
+```
+
+**Audit build-time dependencies too.** SSGs compile client JS in CI and build-time compromise is a real risk; run `npm audit` without `--omit=dev` as well. `--audit-level=moderate` (or `high`/`critical`) sets the failure threshold; `npm audit` exits non-zero when advisories are found, so it can gate CI. Add `npm audit signatures` to verify registry signatures + provenance. `--json` for machine output. (Other ways: `docker compose exec <service> npm audit --omit=dev` inside a running container, or a separate no-`build` `audit` compose service + `docker compose run --rm audit`.)
 
 ## Search and subscriptions
 
@@ -193,7 +239,7 @@ Consent defaults are granted globally and denied for the EEA/UK. The fixed botto
 | Repository | `jampuk/blog` |
 | Production branch | `main` |
 | Node.js | `24` |
-| Remote build command | `npm install && npm run build` |
+| Remote build command | `npm ci --ignore-scripts && npm run build` |
 | Output directory | `dist` |
 | Custom domain | `read.jampuk.com` (CNAME) |
 

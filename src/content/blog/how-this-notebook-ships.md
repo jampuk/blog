@@ -72,7 +72,7 @@ The one trap is local. `astro dev` serves pages that Pagefind never saw, so in d
 
 [Cloudflare Pages](https://developers.cloudflare.com/pages/) closes the loop. The project `jampuk-read` is pointed at the `jampuk/blog` repository on the `main` branch, and its only job is to run the build and publish the output:
 
-- Build command: `npm install && npm run build` (lockfiles are never committed)
+- Build command: `npm ci --ignore-scripts && npm run build` (`package-lock.json` is committed; `npm ci` requires it)
 - Output directory: `dist`
 - Node version: 24
 
