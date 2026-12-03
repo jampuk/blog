@@ -6,8 +6,8 @@
 # Dependencies
 node_modules/
 
-# Lockfiles (never committed; builds always use `npm install`)
-package-lock.json
+# Commit the npm lockfile (package-lock.json); builds use `npm ci --ignore-scripts`.
+# Ignore other package managers' lockfiles - this project uses npm.
 yarn.lock
 pnpm-lock.yaml
 bun.lockb
