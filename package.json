@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && pagefind --site dist && pagefind --site dist --output-path dist/client/pagefind",
     "preview": "astro preview",
     "astro": "astro"
   },
