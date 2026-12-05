@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && pagefind --site dist && pagefind --site dist --output-path dist/client/pagefind",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -21,7 +21,8 @@
   },
   "devDependencies": {
     "pagefind": "1.6.0",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "wrangler": "4.171.0"
   },
   "engines": {
     "node": ">=24.0.0"
