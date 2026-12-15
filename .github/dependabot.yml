@@ -4,24 +4,24 @@
 version: 2
 
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: "weekly"
-      day: "wednesday"
-      time: "01:00"
-      timezone: "UTC"
-    versioning-strategy: "increase"
+      interval: 'weekly'
+      day: 'wednesday'
+      time: '01:00'
+      timezone: 'UTC'
+    versioning-strategy: 'increase'
     open-pull-requests-limit: 10
     # Wait for newly published versions to settle before proposing them,
     # reducing exposure to freshly-published poisoned releases.
     cooldown:
       default-days: 7
     commit-message:
-      prefix: "chore(deps)"
+      prefix: 'chore(deps)'
     labels:
-      - "dependencies"
-      - "security"
+      - 'dependencies'
+      - 'security'
 
 # Notes:
 # - Dependabot *security updates* are enabled in repository Settings ->

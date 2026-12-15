@@ -51,29 +51,29 @@ flowchart TD
 
 There is no public REST API for indexing. The service exposes four HTTP endpoints, and only two of them do any work:
 
-| Endpoint | Called by | Purpose |
-| --- | --- | --- |
-| `GET /healthz` | Kubernetes | Liveness and readiness, deliberately lightweight |
-| `GET /v1/health` | Operators | Versioned health check |
-| `POST /v1/events/file-transformed` | Dapr sidecar | Schedule the document indexing workflow |
-| `POST /v1/events/page-crawled` | Dapr sidecar | Schedule a crawled page indexing task |
+| Endpoint                           | Called by    | Purpose                                          |
+| ---------------------------------- | ------------ | ------------------------------------------------ |
+| `GET /healthz`                     | Kubernetes   | Liveness and readiness, deliberately lightweight |
+| `GET /v1/health`                   | Operators    | Versioned health check                           |
+| `POST /v1/events/file-transformed` | Dapr sidecar | Schedule the document indexing workflow          |
+| `POST /v1/events/page-crawled`     | Dapr sidecar | Schedule a crawled page indexing task            |
 
 The liveness probe is given a 60-second initial delay because importing the partitioning library is slow; a fast probe would restart a healthy pod before it finished starting.
 
 The document pipeline is nine steps, plus a format check that happens before any of them run:
 
-| Step | Action | System | Failure behaviour |
-| --- | --- | --- | --- |
-| 0 | Check the MIME type against the allowlist | in-process | Publish `file.indexing_skipped`, do not schedule work |
-| 1 | Fetch the workspace Kong key | Directus | Retry the activity |
-| 2 | Download the best binary for the format | Directus files | Retry the activity |
-| 3 | Partition into elements | partitioning library | Retry the activity |
-| 4 | Embed element text | Kong Gateway | Retry the activity |
-| 5 | Delete existing elements for this document | Weaviate | Retry the activity |
-| 6 | Upsert elements with vectors | Weaviate | Retry the activity |
-| 7 | Save the concatenated text artifact | Directus files | Log and continue |
-| 8 | Update `file_metadata` with the artifact id | Directus | Log and continue |
-| 9 | Publish `file.indexed` | Dapr Pub/Sub | Retry the activity |
+| Step | Action                                      | System               | Failure behaviour                                     |
+| ---- | ------------------------------------------- | -------------------- | ----------------------------------------------------- |
+| 0    | Check the MIME type against the allowlist   | in-process           | Publish `file.indexing_skipped`, do not schedule work |
+| 1    | Fetch the workspace Kong key                | Directus             | Retry the activity                                    |
+| 2    | Download the best binary for the format     | Directus files       | Retry the activity                                    |
+| 3    | Partition into elements                     | partitioning library | Retry the activity                                    |
+| 4    | Embed element text                          | Kong Gateway         | Retry the activity                                    |
+| 5    | Delete existing elements for this document  | Weaviate             | Retry the activity                                    |
+| 6    | Upsert elements with vectors                | Weaviate             | Retry the activity                                    |
+| 7    | Save the concatenated text artifact         | Directus files       | Log and continue                                      |
+| 8    | Update `file_metadata` with the artifact id | Directus             | Log and continue                                      |
+| 9    | Publish `file.indexed`                      | Dapr Pub/Sub         | Retry the activity                                    |
 
 The two outputs serve different read paths: the `Element` collection backs `search_documents`, and the `CrawledPage` collection backs `search_crawled_web`.
 
@@ -83,14 +83,14 @@ Steps 7 and 8 are non-fatal on purpose. A missing text artifact is inconvenient;
 
 The layering is the same as every other service in the platform: domain, ports, application, adapters, with the dependency rule pointing inward.
 
-| Port | Adapter | What the adapter hides |
-| --- | --- | --- |
-| `DocumentParserPort` | `ParserAdapter` | PDF layout analysis, OCR, table extraction |
-| `EmbeddingClientPort` | `KongEmbeddingAdapter` | OpenAI SDK, batching, gateway authentication |
-| `VectorRepositoryPort` | `WeaviateRepositoryAdapter` | Weaviate batching, filters, schema quirks |
-| `StorageClientPort` | `DirectusStorageAdapter` | Directus file download and upload |
-| `WorkspaceRepositoryPort` | `DirectusWorkspaceRepository` | Workspace key lookup in Directus |
-| `PubSubPort` | `DaprPubSubClient` | Dapr publish semantics |
+| Port                      | Adapter                       | What the adapter hides                       |
+| ------------------------- | ----------------------------- | -------------------------------------------- |
+| `DocumentParserPort`      | `ParserAdapter`               | PDF layout analysis, OCR, table extraction   |
+| `EmbeddingClientPort`     | `KongEmbeddingAdapter`        | OpenAI SDK, batching, gateway authentication |
+| `VectorRepositoryPort`    | `WeaviateRepositoryAdapter`   | Weaviate batching, filters, schema quirks    |
+| `StorageClientPort`       | `DirectusStorageAdapter`      | Directus file download and upload            |
+| `WorkspaceRepositoryPort` | `DirectusWorkspaceRepository` | Workspace key lookup in Directus             |
+| `PubSubPort`              | `DaprPubSubClient`            | Dapr publish semantics                       |
 
 The domain layer holds `Element`, `Document` and the event models. The application layer holds `IndexDocumentUseCase`, `IndexCrawledPageUseCase`, the workflow and the activities. The adapters are concrete and replaceable.
 
@@ -204,16 +204,16 @@ The parser runs in a thread pool executor, not on the event loop. The partitioni
 
 The supported set is an allowlist rather than a `try` and `except`:
 
-| Format family | MIME examples | What the parser yields |
-| --- | --- | --- |
-| PDF | `application/pdf` | Text elements with layout, OCR fallback for scans |
-| Word | `.docx`, legacy `.doc` | Headings, paragraphs, tables |
-| Excel | `.xlsx`, legacy `.xls`, CSV | Rows and table elements |
-| PowerPoint | `.pptx`, legacy `.ppt` | Slide titles, text, tables |
-| Web and text | HTML, Markdown, plain text | DOM-derived or paragraph elements |
-| Email | `.eml`, Outlook `.msg` | Body text plus metadata |
-| EPUB | `application/epub+zip` | Chapter-level elements |
-| Images | PNG, JPEG, TIFF, BMP, WebP | OCR text only |
+| Format family | MIME examples               | What the parser yields                            |
+| ------------- | --------------------------- | ------------------------------------------------- |
+| PDF           | `application/pdf`           | Text elements with layout, OCR fallback for scans |
+| Word          | `.docx`, legacy `.doc`      | Headings, paragraphs, tables                      |
+| Excel         | `.xlsx`, legacy `.xls`, CSV | Rows and table elements                           |
+| PowerPoint    | `.pptx`, legacy `.ppt`      | Slide titles, text, tables                        |
+| Web and text  | HTML, Markdown, plain text  | DOM-derived or paragraph elements                 |
+| Email         | `.eml`, Outlook `.msg`      | Body text plus metadata                           |
+| EPUB          | `application/epub+zip`      | Chapter-level elements                            |
+| Images        | PNG, JPEG, TIFF, BMP, WebP  | OCR text only                                     |
 
 The allowlist has one job: decide before the workflow starts. An unsupported type gets a `file.indexing_skipped` event with a human-readable reason, not a stack trace after three retries. The distinction matters to the user interface: "this file type is not searchable" is a status, not an error.
 
@@ -221,20 +221,20 @@ The allowlist has one job: decide before the workflow starts. An unsupported typ
 
 The output of parsing is an `Element`. It is the smallest thing the platform retrieves, embeds and cites, and the Weaviate schema is built around it:
 
-| Property | Type | Why it exists |
-| --- | --- | --- |
-| `element_id` | `uuid` | Stable identity for the object |
-| `parent_id` | `uuid` | Reconstructs the document hierarchy |
-| `type` | `text` | `Title`, `NarrativeText`, `Table`, `ListItem`, and so on |
-| `text` | `text` | The content that gets embedded |
-| `coordinates` | `text` | JSON-serialised bounding box on the page |
-| `layout_width` | `number` | Page width for coordinate interpretation |
-| `layout_height` | `number` | Page height for coordinate interpretation |
-| `page_number` | `int` | Source page, 1-indexed |
-| `element_order_number` | `int` | Sequential order within the document |
-| `category_depth` | `int` | Depth in the document hierarchy |
-| `document_id` | `uuid` | Grouping key for all elements of one file |
-| `workspace_id` | `text` | Tenant scope for every query |
+| Property               | Type     | Why it exists                                            |
+| ---------------------- | -------- | -------------------------------------------------------- |
+| `element_id`           | `uuid`   | Stable identity for the object                           |
+| `parent_id`            | `uuid`   | Reconstructs the document hierarchy                      |
+| `type`                 | `text`   | `Title`, `NarrativeText`, `Table`, `ListItem`, and so on |
+| `text`                 | `text`   | The content that gets embedded                           |
+| `coordinates`          | `text`   | JSON-serialised bounding box on the page                 |
+| `layout_width`         | `number` | Page width for coordinate interpretation                 |
+| `layout_height`        | `number` | Page height for coordinate interpretation                |
+| `page_number`          | `int`    | Source page, 1-indexed                                   |
+| `element_order_number` | `int`    | Sequential order within the document                     |
+| `category_depth`       | `int`    | Depth in the document hierarchy                          |
+| `document_id`          | `uuid`   | Grouping key for all elements of one file                |
+| `workspace_id`         | `text`   | Tenant scope for every query                             |
 
 Two of those types are not what the schema diagram first suggests, and both are worth knowing.
 
@@ -254,9 +254,21 @@ A table is the clearest case where parsing and embedding meet. Raw HTML is a poo
 
 ```html
 <table>
-  <tr><th>Region</th><th>Revenue</th><th>Growth</th></tr>
-  <tr><td>APAC</td><td>$2.1M</td><td>+12%</td></tr>
-  <tr><td>EMEA</td><td>$1.8M</td><td>+8%</td></tr>
+  <tr>
+    <th>Region</th>
+    <th>Revenue</th>
+    <th>Growth</th>
+  </tr>
+  <tr>
+    <td>APAC</td>
+    <td>$2.1M</td>
+    <td>+12%</td>
+  </tr>
+  <tr>
+    <td>EMEA</td>
+    <td>$1.8M</td>
+    <td>+8%</td>
+  </tr>
 </table>
 ```
 
@@ -264,7 +276,7 @@ The same table as Markdown is compact, header-preserving and readable in a promp
 
 ```markdown
 | Region | Revenue | Growth |
-|--------|---------|--------|
+| ------ | ------- | ------ |
 | APAC   | $2.1M   | +12%   |
 | EMEA   | $1.8M   | +8%    |
 ```
@@ -418,12 +430,12 @@ The trade-off is the one named above: a failure inside the background task is lo
 
 A pipeline that fails silently is a pipeline whose output is quietly wrong. The Indexer publishes four domain outcome events, and each one has a different job.
 
-| Event | When | Who needs it |
-| --- | --- | --- |
-| `file.indexed` | Elements are written; the text artifact is attached when available | Extractor and downstream status |
-| `file.indexing_skipped` | The MIME type is not supported | Notification and status services |
-| `file.indexing_failed` | The workflow exhausted its retries | Alerting and monitoring |
-| `curator.page.indexed` | A crawled page's chunks are written | Curator and search |
+| Event                   | When                                                               | Who needs it                     |
+| ----------------------- | ------------------------------------------------------------------ | -------------------------------- |
+| `file.indexed`          | Elements are written; the text artifact is attached when available | Extractor and downstream status  |
+| `file.indexing_skipped` | The MIME type is not supported                                     | Notification and status services |
+| `file.indexing_failed`  | The workflow exhausted its retries                                 | Alerting and monitoring          |
+| `curator.page.indexed`  | A crawled page's chunks are written                                | Curator and search               |
 
 `file.indexed` carries the identifiers a downstream service needs to reconcile without pulling the document: `document_id`, `element_count`, `indexed_at`, and the text, PDF and thumbnail artifact ids.
 

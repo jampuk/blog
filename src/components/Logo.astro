@@ -10,19 +10,14 @@ interface Props {
   className?: string;
 }
 
-const {
-  size = 'sm',
-  showText = true,
-  variant = 'color',
-  className = ''
-} = Astro.props;
+const { size = 'sm', showText = true, variant = 'color', className = '' } = Astro.props;
 
 // Map sizes to image height classes (the image scales proportionally)
 const sizeMap = {
   sm: { height: 'h-8' },
   md: { height: 'h-12' },
   lg: { height: 'h-16' },
-  xl: { height: 'h-24' }
+  xl: { height: 'h-24' },
 };
 
 const currentSize = sizeMap[size] || sizeMap.sm;

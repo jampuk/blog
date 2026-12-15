@@ -52,9 +52,7 @@ export async function getAllTags(): Promise<TagCount[]> {
 
 export async function getPostsByTag(tag: string): Promise<BlogPost[]> {
   const posts = await getPublishedPosts();
-  return posts.filter((post) =>
-    (post.data.tags ?? []).includes(tag.toLowerCase()),
-  );
+  return posts.filter((post) => (post.data.tags ?? []).includes(tag.toLowerCase()));
 }
 
 export async function getAdjacentPosts(post: BlogPost): Promise<{

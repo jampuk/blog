@@ -1,27 +1,27 @@
 ---
-version: "2.0.0"
-name: "Jampuk Read Design System"
-description: "A dark-first, editorial design system for the Jampuk Read field notebook."
+version: '2.0.0'
+name: 'Jampuk Read Design System'
+description: 'A dark-first, editorial design system for the Jampuk Read field notebook.'
 
 colors:
-  primary: "#0B132B"
-  on-primary: "#F8FAFC"
-  secondary: "#1C2541"
-  on-secondary: "#F8FAFC"
-  tertiary: "#0EA5E9"
-  on-tertiary: "#0B132B"
-  accent-amber: "#F59E0B"
-  on-accent-amber: "#0B132B"
-  surface: "#0F172A"
-  surface-container: "#1E293B"
-  surface-container-high: "#334155"
-  on-surface: "#E2E8F0"
-  on-surface-variant: "#94A3B8"
-  neutral: "#64748B"
-  neutral-muted: "#334155"
-  outline: "#334155"
-  error: "#EF4444"
-  on-error: "#FFFFFF"
+  primary: '#0B132B'
+  on-primary: '#F8FAFC'
+  secondary: '#1C2541'
+  on-secondary: '#F8FAFC'
+  tertiary: '#0EA5E9'
+  on-tertiary: '#0B132B'
+  accent-amber: '#F59E0B'
+  on-accent-amber: '#0B132B'
+  surface: '#0F172A'
+  surface-container: '#1E293B'
+  surface-container-high: '#334155'
+  on-surface: '#E2E8F0'
+  on-surface-variant: '#94A3B8'
+  neutral: '#64748B'
+  neutral-muted: '#334155'
+  outline: '#334155'
+  error: '#EF4444'
+  on-error: '#FFFFFF'
 
 typography:
   display-lg:
@@ -29,25 +29,25 @@ typography:
     fontSize: 48px
     fontWeight: 700
     lineHeight: 56px
-    letterSpacing: "-0.03em"
+    letterSpacing: '-0.03em'
   display-md:
     fontFamily: Bricolage Grotesque
     fontSize: 36px
     fontWeight: 700
     lineHeight: 44px
-    letterSpacing: "-0.02em"
+    letterSpacing: '-0.02em'
   headline-lg:
     fontFamily: Space Grotesk
     fontSize: 32px
     fontWeight: 700
     lineHeight: 40px
-    letterSpacing: "-0.02em"
+    letterSpacing: '-0.02em'
   headline-md:
     fontFamily: Space Grotesk
     fontSize: 24px
     fontWeight: 600
     lineHeight: 32px
-    letterSpacing: "-0.01em"
+    letterSpacing: '-0.01em'
   headline-sm:
     fontFamily: Space Grotesk
     fontSize: 20px
@@ -73,13 +73,13 @@ typography:
     fontSize: 14px
     fontWeight: 600
     lineHeight: 20px
-    letterSpacing: "0.01em"
+    letterSpacing: '0.01em'
   label-sm:
     fontFamily: Space Grotesk
     fontSize: 12px
     fontWeight: 600
     lineHeight: 16px
-    letterSpacing: "0.04em"
+    letterSpacing: '0.04em'
   code-md:
     fontFamily: Fira Code
     fontSize: 14px
@@ -90,18 +90,18 @@ typography:
     fontSize: 12px
     fontWeight: 400
     lineHeight: 18px
-    letterSpacing: "0.06em"
+    letterSpacing: '0.06em'
   note-id:
     fontFamily: Fira Code
     fontSize: 12px
     fontWeight: 500
-    letterSpacing: "0.12em"
+    letterSpacing: '0.12em'
   marginalia:
     fontFamily: Fira Code
     fontSize: 12px
     fontWeight: 400
     lineHeight: 18px
-    letterSpacing: "0.03em"
+    letterSpacing: '0.03em'
 
 rounded:
   none: 0px
@@ -181,11 +181,11 @@ This replaces the website's image-forward card grid with a text-forward reading 
 
 ### 5. Color Role Swap
 
-| Token | Website Role | Blog Role |
-|-------|-------------|-----------|
-| `tertiary` (cyan) | Primary buttons, CTAs, glows | Links, code, inline highlights only |
-| `accent-amber` | Warnings, status badges | Editorial accents: note IDs, section markers, "new" flags |
-| `surface-container` | Card backgrounds | Hover states only (ledger rows) |
+| Token               | Website Role                 | Blog Role                                                 |
+| ------------------- | ---------------------------- | --------------------------------------------------------- |
+| `tertiary` (cyan)   | Primary buttons, CTAs, glows | Links, code, inline highlights only                       |
+| `accent-amber`      | Warnings, status badges      | Editorial accents: note IDs, section markers, "new" flags |
+| `surface-container` | Card backgrounds             | Hover states only (ledger rows)                           |
 
 Buttons are rare on the blog. Links use cyan text with underline-reveal hover.
 
@@ -251,11 +251,13 @@ Thin bar above the header showing:
 Shows the author identity on every blog post (`AuthorSnippet.astro`, data from `SITE.author`). Two variants:
 
 **Byline chip (article header):**
+
 - 36px square avatar, `outline` border, hover: `tertiary` border
 - `by Hafiz Zainudin` in Fira Code `note-meta` voice, uppercase
 - Entire chip links to the principal profile (`rel="author"`)
 
 **Author card (end of post, after content, before next/prev nav):**
+
 - Flat ledger style: `rule-line` top separator, no card background or shadow
 - `// Author` section marker (amber, mono)
 - 64px square avatar, `outline` border
@@ -266,11 +268,13 @@ Shows the author identity on every blog post (`AuthorSnippet.astro`, data from `
 **SEO:** A single JSON-LD `@graph` is emitted per page (`src/lib/seo.ts`): `Organization`, `WebSite`, `Person` (the author), `BreadcrumbList`, and `BlogPosting` on note pages. Author `Person` JSON-LD comes from `buildAuthor()`.
 
 **Do:**
+
 - Keep the card flat (no `glass-panel`, no elevation) - it is part of the ledger, not a floating card
 - Use the avatar photo consistently (`src/assets/images/author-avatar.jpg`)
 - Link both variants to the principal profile with `rel="author"`
 
 **Don't:**
+
 - Add social icon rows, hover-lifts, or glows
 - Show the snippet on archive/tag index cards
 
@@ -299,6 +303,7 @@ Shows the author identity on every blog post (`AuthorSnippet.astro`, data from `
 ## Do's and Don'ts
 
 **Do:**
+
 - Use Fira Code for all metadata, IDs, and marginalia
 - Number every published note sequentially
 - Keep articles to a 65ch reading measure
@@ -308,6 +313,7 @@ Shows the author identity on every blog post (`AuthorSnippet.astro`, data from `
 - Tag every post with 2-5 lowercase tags
 
 **Don't:**
+
 - Use `btn-primary` buttons - the blog is reading-first, not conversion-first
 - Use photographic hero backgrounds - the blog is typographic
 - Use hover-lift, glow-pulse, or crossfade animations

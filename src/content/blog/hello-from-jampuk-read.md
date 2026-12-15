@@ -1,6 +1,6 @@
 ---
-title: "Hello from Jampuk Read"
-description: "Why this notebook exists - short principal-written notes on shipping secure, compliant AI systems."
+title: 'Hello from Jampuk Read'
+description: 'Why this notebook exists - short principal-written notes on shipping secure, compliant AI systems.'
 date: 2026-10-01
 draft: false
 tags:

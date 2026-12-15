@@ -45,14 +45,14 @@ A static, reading-first publication built with **Astro 7**, **Tailwind CSS 4**, 
 
 [DESIGN.md](DESIGN.md) defines the blog's **Field Ledger** editorial layer. It shares the main website's palette and typography, but adopts a quieter, notebook-style presentation.
 
-| Principle | Expression |
-| --- | --- |
-| Mono voice | Fira Code for metadata, note IDs, section markers, and marginalia |
-| Ledger layout | Ruled rows instead of floating cards; no photographic heroes |
-| Note numbering | Chronological identifiers: `N°001`, `N°002`, and onward |
-| Intentional color | Cyan for links and code; amber for editorial accents |
-| Quiet motion | No glows, pulses, or hover-lifts |
-| Reading first | 65ch measure, drop caps, pull quotes, and a marginalia rail |
+| Principle         | Expression                                                        |
+| ----------------- | ----------------------------------------------------------------- |
+| Mono voice        | Fira Code for metadata, note IDs, section markers, and marginalia |
+| Ledger layout     | Ruled rows instead of floating cards; no photographic heroes      |
+| Note numbering    | Chronological identifiers: `N°001`, `N°002`, and onward           |
+| Intentional color | Cyan for links and code; amber for editorial accents              |
+| Quiet motion      | No glows, pulses, or hover-lifts                                  |
+| Reading first     | 65ch measure, drop caps, pull quotes, and a marginalia rail       |
 
 Design tokens live in the `@theme` block at the top of [src/styles/global.css](src/styles/global.css). Reuse these tokens rather than hardcoding hex values.
 
@@ -60,17 +60,17 @@ Design tokens live in the `@theme` block at the top of [src/styles/global.css](s
 
 Use the [production CMS](https://read.jampuk.com/admin/) for editorial changes. Posts are stored as Markdown in `src/content/blog/`.
 
-| Content detail | Convention |
-| --- | --- |
-| Author | Single principal profile |
-| Frontmatter | `title`, `description`, `date`, `updated`, `draft`, `cover`, `coverAlt`, `tags` |
-| Collection schema | `src/content.config.ts`, using a Content Layer `glob` loader |
-| Entry identity | Entries are keyed by `id`, not `slug` |
-| Post URL | `/<slug>/` |
-| Archive | `/notes/` |
-| Tags | Lowercase mono pills with archives at `/tags/<tag>/` |
-| Legacy URLs | `/blog/...` routes 301-redirect through `public/_redirects` |
-| Social image | `public/images/og-image.jpg` (1200 x 630), used when a post has no cover |
+| Content detail    | Convention                                                                      |
+| ----------------- | ------------------------------------------------------------------------------- |
+| Author            | Single principal profile                                                        |
+| Frontmatter       | `title`, `description`, `date`, `updated`, `draft`, `cover`, `coverAlt`, `tags` |
+| Collection schema | `src/content.config.ts`, using a Content Layer `glob` loader                    |
+| Entry identity    | Entries are keyed by `id`, not `slug`                                           |
+| Post URL          | `/<slug>/`                                                                      |
+| Archive           | `/notes/`                                                                       |
+| Tags              | Lowercase mono pills with archives at `/tags/<tag>/`                            |
+| Legacy URLs       | `/blog/...` routes 301-redirect through `public/_redirects`                     |
+| Social image      | `public/images/og-image.jpg` (1200 x 630), used when a post has no cover        |
 
 Tags in frontmatter are normalized to lowercase by the Zod schema transform.
 
@@ -80,27 +80,27 @@ Do not hand-edit generated `dist/` files or CMS upload binaries in `public/image
 
 ## Project map
 
-| Location | Purpose |
-| --- | --- |
-| `DESIGN.md` | Editorial design system and visual conventions |
-| `astro.config.mjs` | Static output, sitemap, Partytown, Tailwind, and Markdown processing |
-| `public/admin/` | Sveltia CMS shell and configuration; excluded from the sitemap |
-| `public/_headers`, `public/_redirects` | Hosting headers and legacy redirects |
-| `public/images/og-image.jpg` | Default social preview image |
-| `src/content/blog/` | Markdown notes and frontmatter |
-| `src/content.config.ts` | Content schema, author constraints, and tag normalization |
-| `src/pages/` | Homepage, posts, notes archive, error pages, and RSS feed |
-| `src/pages/tags/` | Tag index and per-tag archives |
-| `src/pages/search.astro` | Standalone Pagefind search with `?q=` support |
-| `src/pages/robots.txt.ts` | Generated robots file with the configured sitemap URL |
-| `src/layouts/Layout.astro` | Shared metadata, header, subscription modal, and footer |
-| `src/components/` | Ledger rows, navigation, marginalia, search, consent, and subscription UI |
-| `src/styles/global.css` | Tailwind theme tokens and global styles |
-| `src/lib/posts.ts` | Reading time, note numbering, tags, and adjacent posts |
-| `src/lib/seo.ts` | JSON-LD graphs, canonical URLs, and absolute URL helpers |
-| `src/lib/search.ts` | Shared Pagefind loader and search UI logic |
-| `src/lib/consent.ts` | Consent storage key and banner re-open event |
-| `src/lib/rehype-image-metadata.mjs` | Markdown image dimensions and lazy loading |
+| Location                               | Purpose                                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------- |
+| `DESIGN.md`                            | Editorial design system and visual conventions                            |
+| `astro.config.mjs`                     | Static output, sitemap, Partytown, Tailwind, and Markdown processing      |
+| `public/admin/`                        | Sveltia CMS shell and configuration; excluded from the sitemap            |
+| `public/_headers`, `public/_redirects` | Hosting headers and legacy redirects                                      |
+| `public/images/og-image.jpg`           | Default social preview image                                              |
+| `src/content/blog/`                    | Markdown notes and frontmatter                                            |
+| `src/content.config.ts`                | Content schema, author constraints, and tag normalization                 |
+| `src/pages/`                           | Homepage, posts, notes archive, error pages, and RSS feed                 |
+| `src/pages/tags/`                      | Tag index and per-tag archives                                            |
+| `src/pages/search.astro`               | Standalone Pagefind search with `?q=` support                             |
+| `src/pages/robots.txt.ts`              | Generated robots file with the configured sitemap URL                     |
+| `src/layouts/Layout.astro`             | Shared metadata, header, subscription modal, and footer                   |
+| `src/components/`                      | Ledger rows, navigation, marginalia, search, consent, and subscription UI |
+| `src/styles/global.css`                | Tailwind theme tokens and global styles                                   |
+| `src/lib/posts.ts`                     | Reading time, note numbering, tags, and adjacent posts                    |
+| `src/lib/seo.ts`                       | JSON-LD graphs, canonical URLs, and absolute URL helpers                  |
+| `src/lib/search.ts`                    | Shared Pagefind loader and search UI logic                                |
+| `src/lib/consent.ts`                   | Consent storage key and banner re-open event                              |
+| `src/lib/rehype-image-metadata.mjs`    | Markdown image dimensions and lazy loading                                |
 
 ## Development conventions
 
@@ -164,16 +164,16 @@ On Windows + Docker Desktop, ensure the drive/folder is shared with Docker. Comm
 
 `npm audit` checks the dependency tree against registry advisories. It needs **outbound network** to `https://registry.npmjs.org`, a committed `package-lock.json`, and Node+npm; it does **not** need `node_modules`, and it can't run offline. No local Node is required on the remote server. It does not modify anything (use `npm audit fix` to rewrite the lockfile, then re-run `npm ci`).
 
-**Option A - one-off `docker run`.** Run in the repo root on the remote server. Unlike `docker compose run <build-service>`, this does **not** first build your `Dockerfile`, and unlike `docker exec` it doesn't need a running container. Uses `node:24-alpine`, the same image as the `Dockerfile`. `npm ci --ignore-scripts` first guarantees integrity + sync, then `npm audit`.
+**Option A - one-off `docker run`.** Run in the repo root on the remote server. Unlike `docker compose run <build-service>`, this does **not** first build your `Dockerfile`, and unlike `docker exec` it doesn't need a running container. Uses `node:24-alpine`, the same image as the `Dockerfile`. `npm ci --ignore-scripts` first guarantees integrity + sync, then `npm run check` (ESLint + Prettier check), then `npm audit`.
 
 ```sh
 # bash on remote
-docker run --rm -v "$PWD:/app" -w /app node:24-alpine sh -c "npm ci --ignore-scripts --no-audit --no-fund && npm audit --omit=dev --audit-level=moderate"
+docker run --rm -v "$PWD:/app" -w /app node:24-alpine sh -c "npm ci --ignore-scripts --no-audit --no-fund && npm run check && npm audit --omit=dev --audit-level=moderate"
 ```
 
 ```powershell
 # PowerShell on remote Windows
-docker run --rm -v "${PWD}:/app" -w /app node:24-alpine sh -c "npm ci --ignore-scripts --no-audit --no-fund && npm audit --omit=dev --audit-level=moderate"
+docker run --rm -v "${PWD}:/app" -w /app node:24-alpine sh -c "npm ci --ignore-scripts --no-audit --no-fund && npm run check && npm audit --omit=dev --audit-level=moderate"
 ```
 
 **Minimal: audit straight off the committed lockfile (no install).**
@@ -233,22 +233,22 @@ Consent defaults are granted globally and denied for the EEA/UK. The fixed botto
 
 ### Cloudflare Pages
 
-| Setting | Value |
-| --- | --- |
-| Project | `jampuk-read` |
-| Repository | `jampuk/blog` |
-| Production branch | `main` |
-| Node.js | `24` |
+| Setting              | Value                                      |
+| -------------------- | ------------------------------------------ |
+| Project              | `jampuk-read`                              |
+| Repository           | `jampuk/blog`                              |
+| Production branch    | `main`                                     |
+| Node.js              | `24`                                       |
 | Remote build command | `npm ci --ignore-scripts && npm run build` |
-| Output directory | `dist` |
-| Custom domain | `read.jampuk.com` (CNAME) |
+| Output directory     | `dist`                                     |
+| Custom domain        | `read.jampuk.com` (CNAME)                  |
 
 ### Environment variables
 
-| Variable | Production value or purpose |
-| --- | --- |
-| `PUBLIC_SITE_URL` | `https://read.jampuk.com` |
-| `PUBLIC_WEBSITE_URL` | `https://www.jampuk.com` |
+| Variable                   | Production value or purpose                                                 |
+| -------------------------- | --------------------------------------------------------------------------- |
+| `PUBLIC_SITE_URL`          | `https://read.jampuk.com`                                                   |
+| `PUBLIC_WEBSITE_URL`       | `https://www.jampuk.com`                                                    |
 | `PUBLIC_GA_MEASUREMENT_ID` | GA4 measurement ID; leave empty to disable analytics and the consent banner |
 
 > **Keep the site origin aligned.** The `site_url` value in `public/admin/config.yml` must match `PUBLIC_SITE_URL`.

@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import { SITE } from "@data/site";
-import CrossfadeImage from "@components/CrossfadeImage.astro";
-import authorAvatar from "@assets/images/author-avatar.jpg";
-import hafizHomepage from "@assets/images/hafiz-homepage.jpg";
-import hafizHomepageAlt from "@assets/images/hafiz-homepage-2.jpg";
-import hafizPrincipal from "@assets/images/hafiz-principal-profile.jpg";
-import hafizPrincipalAlt from "@assets/images/hafiz-principal-profile-2.jpg";
+import { SITE } from '@data/site';
+import CrossfadeImage from '@components/CrossfadeImage.astro';
+import authorAvatar from '@assets/images/author-avatar.jpg';
+import hafizHomepage from '@assets/images/hafiz-homepage.jpg';
+import hafizHomepageAlt from '@assets/images/hafiz-homepage-2.jpg';
+import hafizPrincipal from '@assets/images/hafiz-principal-profile.jpg';
+import hafizPrincipalAlt from '@assets/images/hafiz-principal-profile-2.jpg';
 
 interface Props {
   variant?: 'byline' | 'card';
@@ -17,40 +17,35 @@ const { variant = 'card' } = Astro.props;
 const authorPhotos = [
   {
     src: hafizHomepage,
-    alt: "Hafiz Zainudin presenting at MAVCAP Funding Innovation event, speaking into microphone with Growth Charger banner in background",
-    subject: "Hafiz Zainudin Founder Spotlight",
+    alt: 'Hafiz Zainudin presenting at MAVCAP Funding Innovation event, speaking into microphone with Growth Charger banner in background',
+    subject: 'Hafiz Zainudin Founder Spotlight',
     width: 416,
     height: 555,
   },
   {
     src: hafizHomepageAlt,
-    alt: "Hafiz Zainudin in a professional speaking engagement at a technology industry event, addressing an audience from stage",
-    subject: "Hafiz Zainudin Founder Spotlight Alternate",
+    alt: 'Hafiz Zainudin in a professional speaking engagement at a technology industry event, addressing an audience from stage',
+    subject: 'Hafiz Zainudin Founder Spotlight Alternate',
     width: 416,
     height: 555,
   },
   {
     src: hafizPrincipal,
-    alt: "Hafiz Zainudin presenting at Growth Charger event, speaking into microphone with business metrics presentation in background",
-    subject: "Hafiz Zainudin Principal Profile",
+    alt: 'Hafiz Zainudin presenting at Growth Charger event, speaking into microphone with business metrics presentation in background',
+    subject: 'Hafiz Zainudin Principal Profile',
     width: 480,
     height: 640,
   },
   {
     src: hafizPrincipalAlt,
-    alt: "Hafiz Zainudin in a professional speaking engagement at an AI governance or technology conference, addressing an audience from stage",
-    subject: "Hafiz Zainudin Principal Profile Alternate",
+    alt: 'Hafiz Zainudin in a professional speaking engagement at an AI governance or technology conference, addressing an audience from stage',
+    subject: 'Hafiz Zainudin Principal Profile Alternate',
     width: 480,
     height: 640,
   },
 ];
 
-const authorChips = [
-  'AI Steward',
-  'NAIO Governance & Ethics WG',
-  'MTSFB AI Task Force',
-  'Mentor',
-];
+const authorChips = ['AI Steward', 'NAIO Governance & Ethics WG', 'MTSFB AI Task Force', 'Mentor'];
 ---
 
 {variant === 'byline' && (
@@ -68,15 +63,19 @@ const authorChips = [
       loading="eager"
       class="w-9 h-9 rounded-full object-cover object-center border border-outline group-hover:border-tertiary transition-colors"
     />
-    <span class="note-meta group-hover:text-tertiary transition-colors">
-      by {SITE.author.name}
-    </span>
+    <span class="note-meta group-hover:text-tertiary transition-colors">by {SITE.author.name}</span>
   </a>
 )}
 
 {variant === 'card' && (
-  <section class="mt-16 pt-10 rule-line" aria-labelledby="author-snippet-heading" data-pagefind-ignore>
-    <p class="section-marker" id="author-snippet-heading">// Author</p>
+  <section
+    class="mt-16 pt-10 rule-line"
+    aria-labelledby="author-snippet-heading"
+    data-pagefind-ignore
+  >
+    <p class="section-marker" id="author-snippet-heading">
+      // Author
+    </p>
     <div class="grid gap-8 md:grid-cols-12 items-start">
       <div class="md:col-span-3">
         <a
@@ -116,7 +115,9 @@ const authorChips = [
           >
             Principal profile &rarr;
           </a>
-          <span class="text-outline" aria-hidden="true">\</span>
+          <span class="text-outline" aria-hidden="true">
+            \
+          </span>
           <a
             href={SITE.author.linkedinUrl}
             target="_blank"
@@ -125,7 +126,9 @@ const authorChips = [
           >
             linkedin
           </a>
-          <span class="text-outline" aria-hidden="true">\</span>
+          <span class="text-outline" aria-hidden="true">
+            \
+          </span>
           <a
             href={SITE.author.mastodonUrl}
             target="_blank"

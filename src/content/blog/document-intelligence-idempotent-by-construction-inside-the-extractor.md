@@ -43,17 +43,17 @@ The backend and the gateway are the swappable pair. Weaviate and Neo4j are the s
 
 The service exposes no public REST API for extraction. There is exactly one meaningful endpoint, `POST /v1/events/file-indexed`, and it is called by the Dapr sidecar and nothing else. Health checks live on `GET /healthz` and `GET /v1/health`. Everything the service does happens inside one of nine steps:
 
-| Step | Action | System | Notes |
-| --- | --- | --- | --- |
-| 1 | Fetch `file_metadata` | Application backend | Yields `file_id`, `uploaded_by`, `head_revision_id` |
-| 2 | Fetch elements | Weaviate | Grouped by `document_id`, filtered by `workspace_id` |
-| 3 | Classify elements | in-process | Narrative text vs. significant tables |
-| 4 | Compute adaptive metrics | in-process | Constraints that scale with the document, see section 4 |
-| 5 | Extract document knowledge | LLM gateway | One call over the concatenated narrative |
-| 6 | Extract table knowledge | LLM gateway | One call per significant table |
-| 7 | Write the graph | Neo4j | Delete-then-upsert, scoped per workspace |
-| 8 | Create Insight records | Application backend | One per document, one per significant table |
-| 9 | Deactivate superseded insights | Application backend | Soft delete of the previous revision |
+| Step | Action                         | System              | Notes                                                   |
+| ---- | ------------------------------ | ------------------- | ------------------------------------------------------- |
+| 1    | Fetch `file_metadata`          | Application backend | Yields `file_id`, `uploaded_by`, `head_revision_id`     |
+| 2    | Fetch elements                 | Weaviate            | Grouped by `document_id`, filtered by `workspace_id`    |
+| 3    | Classify elements              | in-process          | Narrative text vs. significant tables                   |
+| 4    | Compute adaptive metrics       | in-process          | Constraints that scale with the document, see section 4 |
+| 5    | Extract document knowledge     | LLM gateway         | One call over the concatenated narrative                |
+| 6    | Extract table knowledge        | LLM gateway         | One call per significant table                          |
+| 7    | Write the graph                | Neo4j               | Delete-then-upsert, scoped per workspace                |
+| 8    | Create Insight records         | Application backend | One per document, one per significant table             |
+| 9    | Deactivate superseded insights | Application backend | Soft delete of the previous revision                    |
 
 Steps 1 to 8 are one unit of work. Step 9 is deliberately non-blocking: it runs after the new insights are committed, and a failure there is logged as a warning rather than failing the pipeline.
 
@@ -290,13 +290,13 @@ The general lesson is worth keeping: when you cross a thread boundary, a `contex
 
 Run the same file twice and you get duplicate graph nodes, duplicate Insight records and a bill for two extractions. Five separate mechanisms prevent that, at five different granularities, and none of them is sufficient alone.
 
-| Layer | Mechanism | Granularity | Prevents |
-| --- | --- | --- | --- |
-| Event handler | Insight lookup before scheduling | Per file | Scheduling work that is already done |
-| Workflow | Deterministic `instance_id` | Per file | Concurrent or duplicate schedules |
-| Use case | Revision guard on `head_revision_id` | Per revision | Re-extracting an unchanged revision |
-| Neo4j | `delete_by_document` before upsert | Per document | Duplicate nodes and relationships |
-| Application backend | Unique index on `weaviate_uuid` | Per document and table | Duplicate Insight documents |
+| Layer               | Mechanism                            | Granularity            | Prevents                             |
+| ------------------- | ------------------------------------ | ---------------------- | ------------------------------------ |
+| Event handler       | Insight lookup before scheduling     | Per file               | Scheduling work that is already done |
+| Workflow            | Deterministic `instance_id`          | Per file               | Concurrent or duplicate schedules    |
+| Use case            | Revision guard on `head_revision_id` | Per revision           | Re-extracting an unchanged revision  |
+| Neo4j               | `delete_by_document` before upsert   | Per document           | Duplicate nodes and relationships    |
+| Application backend | Unique index on `weaviate_uuid`      | Per document and table | Duplicate Insight documents          |
 
 The revision guard is the subtle one. `file_metadata` carries a `head_revision_id`, the backend's `FileRevision` record that was current when the file was indexed. If an Insight already exists for that exact revision, the pipeline returns without calling the model. That is more precise than the file-level check in the handler, which cannot tell a re-upload from a re-index of the same content.
 
@@ -306,24 +306,24 @@ When a new revision is extracted, the previous revision's Insights are deactivat
 
 The inbound event is published by the Indexer and consumed by the Extractor:
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `workspace_id` | string | Workspace (tenant) id, the tenant scope for everything downstream |
-| `file_metadata_id` | string | Backend `file_metadata` document id |
-| `document_id` | string | Weaviate grouping key for the elements of one file |
-| `element_count` | integer | Number of elements successfully indexed |
-| `indexed_at` | string | ISO 8601 timestamp |
+| Field              | Type    | Meaning                                                           |
+| ------------------ | ------- | ----------------------------------------------------------------- |
+| `workspace_id`     | string  | Workspace (tenant) id, the tenant scope for everything downstream |
+| `file_metadata_id` | string  | Backend `file_metadata` document id                               |
+| `document_id`      | string  | Weaviate grouping key for the elements of one file                |
+| `element_count`    | integer | Number of elements successfully indexed                           |
+| `indexed_at`       | string  | ISO 8601 timestamp                                                |
 
 The outbound event is published after the graph is written and the Insight records exist:
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `insight_id` | string | Backend id of the document-level Insight |
-| `table_insight_ids` | string[] | Backend ids of the table-level Insights |
-| `category` | string | Primary business domain assigned by the model |
-| `entity_count` | integer | Unique entities written to Neo4j |
-| `relationship_count` | integer | Relationships written to Neo4j |
-| `extracted_at` | string | ISO 8601 timestamp |
+| Field                | Type     | Meaning                                       |
+| -------------------- | -------- | --------------------------------------------- |
+| `insight_id`         | string   | Backend id of the document-level Insight      |
+| `table_insight_ids`  | string[] | Backend ids of the table-level Insights       |
+| `category`           | string   | Primary business domain assigned by the model |
+| `entity_count`       | integer  | Unique entities written to Neo4j              |
+| `relationship_count` | integer  | Relationships written to Neo4j                |
+| `extracted_at`       | string   | ISO 8601 timestamp                            |
 
 Two properties of the contract are deliberate. The payload carries counts and identifiers, not content - a downstream service can reconcile what happened without pulling the document itself. And the counts are exact: entities are deduplicated by id before the write, so `entity_count` is what landed in the graph, not what the model proposed.
 

@@ -29,23 +29,23 @@ The loop is doing the work, and badly built scaffolds give those gains right bac
 
 ### Three architectures that move capability into the loop
 
-**[1. Verifiable execution loops](https://docs.jampuk.com/ai-integrations/verifiable-execution-loops/)**: After every file modification, the agent runs relevant tests. The constraint prevents stacking changes on a broken state. It costs more turns, but buys a search signal correlated with the actual objective.[^2] *Key takeaway: Test-after-every-edit prevents cascading failures.*
+**[1. Verifiable execution loops](https://docs.jampuk.com/ai-integrations/verifiable-execution-loops/)**: After every file modification, the agent runs relevant tests. The constraint prevents stacking changes on a broken state. It costs more turns, but buys a search signal correlated with the actual objective.[^2] _Key takeaway: Test-after-every-edit prevents cascading failures._
 
-**[2. Compiling procedures into weights](https://docs.jampuk.com/ai-integrations/workflow-compilation/)**: Instead of having a frontier model re-read the same procedure in every conversation, embed deterministic workflow knowledge directly into a small model's weights. Context drops to a constant scale, and the compiled model fails less often because there's no runtime translation layer.[^5] *Key takeaway: Pay once to compile; run cheaply every time after.*
+**[2. Compiling procedures into weights](https://docs.jampuk.com/ai-integrations/workflow-compilation/)**: Instead of having a frontier model re-read the same procedure in every conversation, embed deterministic workflow knowledge directly into a small model's weights. Context drops to a constant scale, and the compiled model fails less often because there's no runtime translation layer.[^5] _Key takeaway: Pay once to compile; run cheaply every time after._
 
-**[3. Heterogeneous de-aggregation and routing](https://docs.jampuk.com/ai-integrations/agent-delegation-routing/)**: Split the system by capability: a frontier model as planner/router, narrow execution tasks delegated to compact subagents. Offloading shell operations to a specialized subagent can save 740,000+ main-agent tokens per interaction while keeping accuracy intact.[^6] *Key takeaway: Don't pay frontier prices for repetitive execution.*
+**[3. Heterogeneous de-aggregation and routing](https://docs.jampuk.com/ai-integrations/agent-delegation-routing/)**: Split the system by capability: a frontier model as planner/router, narrow execution tasks delegated to compact subagents. Offloading shell operations to a specialized subagent can save 740,000+ main-agent tokens per interaction while keeping accuracy intact.[^6] _Key takeaway: Don't pay frontier prices for repetitive execution._
 
 ### Where scaffolds cost more than they return
 
 Five common failure modes, and how to avoid them:
 
-| Failure mode | Why it happens | How to fix it |
-|---|---|---|
-| **JSON pipeline cliff** | Small models struggle with complex multi-turn JSON schemas; format compliance breaks down and cascades[^7] | Use plain-text messaging; validate at boundaries; enforce rigid decoding |
-| **Coercive over-correction** | Refinement prompts force changes to working code even when no failure exists[^7] | Refine only on explicit verifier failure; use non-coercive prompts |
-| **Unnecessary paradigm overhead** | Applying reflection/chain-of-thought universally wastes tokens[^8] | Route by task with a Select-then-Solve classifier |
-| **Execution context bloat** | Main agent carries every line of shell output for the entire session[^6] | Delegate verbose operations to bounded subagents |
-| **Silent enterprise violation** | Asynchronous background state changes (e.g., permission edits) are invisible in tool output[^9] | Expand observation space to audit logs, event streams, change data capture |
+| Failure mode                      | Why it happens                                                                                             | How to fix it                                                              |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **JSON pipeline cliff**           | Small models struggle with complex multi-turn JSON schemas; format compliance breaks down and cascades[^7] | Use plain-text messaging; validate at boundaries; enforce rigid decoding   |
+| **Coercive over-correction**      | Refinement prompts force changes to working code even when no failure exists[^7]                           | Refine only on explicit verifier failure; use non-coercive prompts         |
+| **Unnecessary paradigm overhead** | Applying reflection/chain-of-thought universally wastes tokens[^8]                                         | Route by task with a Select-then-Solve classifier                          |
+| **Execution context bloat**       | Main agent carries every line of shell output for the entire session[^6]                                   | Delegate verbose operations to bounded subagents                           |
+| **Silent enterprise violation**   | Asynchronous background state changes (e.g., permission edits) are invisible in tool output[^9]            | Expand observation space to audit logs, event streams, change data capture |
 
 Each failure has a longer diagnosis and fix in the [agent scaffold failure modes reference](https://docs.jampuk.com/ai-integrations/agent-scaffold-failure-modes/).
 
@@ -59,7 +59,7 @@ flowchart TD
     A -->|no| C{Is the procedure stable and high-volume?}
     C -->|yes| D[Compile workflow into 3B to 8B model]
     C -->|no| E[Frontier planner + bounded subagents + audit observations]
-    
+
     style A fill:#e1f5fe
     style B fill:#c8e6c9
     style D fill:#fff9c4
@@ -113,11 +113,19 @@ If you are designing that loop, the work is unglamorous: test harnesses, read-on
 ## Sources
 
 [^1]: NVIDIA, "Small Language Models are the Future of Agentic AI," arXiv:2506.02153. https://arxiv.org/abs/2506.02153
+
 [^2]: r/LocalLLaMA, "Qwen3.5-35B-A3B hits 37.8% on SWE-bench Verified Hard - nearly matching Claude Opus 4.6 (40%) with the right verification strategy," March 2026. https://www.reddit.com/r/LocalLLaMA/comments/1rkdlqi/qwen3535ba3b_hits_378_on_swebench_verified_hard/
+
 [^3]: DataCamp, "Qwen3.8-Flash-Next: Features, Benchmarks, and Pricing," August 2026. https://www.datacamp.com/blog/qwen3-8-flash-next
+
 [^4]: Scale Labs, "SWE-bench Pro Leaderboard." https://labs.scale.com/leaderboard/swe_bench_pro
+
 [^5]: "Compiling Agentic Workflows into LLM Weights: Near-Frontier Quality at Two Orders of Magnitude Less Cost," arXiv:2605.22502. https://arxiv.org/abs/2605.22502
+
 [^6]: "Terminus-4B: Can a Smaller Model Replace Frontier LLMs at Agentic Execution Tasks?" arXiv:2605.03195. https://arxiv.org/abs/2605.03195
+
 [^7]: "Two Calls Beat Five Agents: Evaluating Multi-Agent Pipelines Against Self-Refinement for Local Language Models," arXiv:2607.26922. https://arxiv.org/abs/2607.26922
+
 [^8]: "Select-then-Solve: Paradigm Routing as Inference-Time Optimization for LLM Agents," arXiv:2604.06753. https://arxiv.org/abs/2604.06753
+
 [^9]: "World of Workflows: a Benchmark for Bringing World Models to Enterprise Systems," arXiv:2601.22130. https://arxiv.org/abs/2601.22130

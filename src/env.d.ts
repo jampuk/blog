@@ -1,3 +1,6 @@
+// Keep the reference (rather than an import) so this file stays a global
+// declaration file instead of becoming a module.
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference
 /// <reference path="../.astro/types.d.ts" />
 
 interface ImportMetaEnv {

@@ -24,12 +24,11 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     cover: z.string().optional(),
     coverAlt: optionalText,
-    tags: z.array(z.string())
+    tags: z
+      .array(z.string())
       .optional()
       .transform((tags) =>
-        tags
-          ? tags.map((tag) => tag.trim().toLowerCase()).filter(Boolean)
-          : undefined,
+        tags ? tags.map((tag) => tag.trim().toLowerCase()).filter(Boolean) : undefined,
       ),
   }),
 });

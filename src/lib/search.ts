@@ -19,7 +19,7 @@ export type SearchResult = {
   excerpt: string;
 };
 
-const PAGEFIND_PATH = "/pagefind/pagefind.js";
+const PAGEFIND_PATH = '/pagefind/pagefind.js';
 const ROW_LIMIT = 12;
 const DEBOUNCE_MS = 130;
 
@@ -30,7 +30,7 @@ export function loadSearch(): Promise<Pagefind | null> {
     try {
       const pfPath = PAGEFIND_PATH;
       const pf = (await import(/* @vite-ignore */ pfPath)) as unknown as Pagefind;
-      await pf.search("");
+      await pf.search('');
       return pf;
     } catch {
       loadPromise = Promise.resolve(null);
@@ -51,9 +51,9 @@ export async function searchPosts(
       const d = await r.data();
       return {
         url: d.url,
-        title: d.meta?.title?.trim() || "Untitled note",
-        date: d.meta?.date?.trim() || "",
-        excerpt: d.excerpt || "",
+        title: d.meta?.title?.trim() || 'Untitled note',
+        date: d.meta?.date?.trim() || '',
+        excerpt: d.excerpt || '',
       };
     }),
   );
@@ -62,16 +62,14 @@ export async function searchPosts(
 
 function escapeHtml(text: string): string {
   return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 function resultRow(result: SearchResult): string {
-  const head = result.date
-    ? `<p class="note-meta">${escapeHtml(result.date)}</p>`
-    : "";
+  const head = result.date ? `<p class="note-meta">${escapeHtml(result.date)}</p>` : '';
   return `<a class="ledger-row block px-4 py-5 group" href="${escapeHtml(result.url)}">
     ${head}
     <h3 class="font-heading font-semibold text-on-surface group-hover:text-tertiary transition-colors">${escapeHtml(result.title)}</h3>
@@ -105,7 +103,7 @@ export function createSearchUI(
   let timer = 0;
 
   const show = (html: string, ledger = false): void => {
-    output.classList.toggle("ledger-list", ledger);
+    output.classList.toggle('ledger-list', ledger);
     output.innerHTML = html;
   };
 
@@ -113,7 +111,7 @@ export function createSearchUI(
     if (options.syncUrl) {
       history.replaceState(
         {},
-        "",
+        '',
         query ? `?q=${encodeURIComponent(query)}` : window.location.pathname,
       );
     }
@@ -139,25 +137,25 @@ export function createSearchUI(
       return;
     }
     show(
-      `<p class="sr-only" aria-live="polite">${results.length} note${results.length === 1 ? "" : "s"} found</p>${results.map(resultRow).join("")}`,
+      `<p class="sr-only" aria-live="polite">${results.length} note${results.length === 1 ? '' : 's'} found</p>${results.map(resultRow).join('')}`,
       true,
     );
   };
 
-  input.addEventListener("input", () => {
+  input.addEventListener('input', () => {
     clearTimeout(timer);
     timer = window.setTimeout(run, DEBOUNCE_MS);
   });
 
-  input.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter") return;
-    const first = output.querySelector<HTMLAnchorElement>("a.ledger-row");
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const first = output.querySelector<HTMLAnchorElement>('a.ledger-row');
     if (first) first.click();
   });
 
   const loadQuery = options.syncUrl
-    ? new URLSearchParams(window.location.search).get("q")?.trim() || ""
-    : "";
+    ? new URLSearchParams(window.location.search).get('q')?.trim() || ''
+    : '';
   if (loadQuery) input.value = loadQuery;
   run();
 }

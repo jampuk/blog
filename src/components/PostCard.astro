@@ -1,6 +1,6 @@
 ---
-import type { BlogPost } from "@lib/posts";
-import { formatDate, estimateReadingTime } from "@lib/posts";
+import type { BlogPost } from '@lib/posts';
+import { formatDate, estimateReadingTime } from '@lib/posts';
 
 interface Props {
   post: BlogPost;
@@ -8,14 +8,12 @@ interface Props {
 }
 
 const { post, noteId } = Astro.props;
-const readingTime = estimateReadingTime(post.body ?? "");
+const readingTime = estimateReadingTime(post.body ?? '');
 ---
 
 <article class="ledger-row py-6" aria-labelledby={`post-${post.id}`}>
   <div class="flex items-baseline gap-4">
-    {noteId && (
-      <span class="note-id flex-shrink-0 w-14">{noteId}</span>
-    )}
+    {noteId && <span class="note-id flex-shrink-0 w-14">{noteId}</span>}
     <div class="flex-1 min-w-0">
       <div class="note-meta flex items-center gap-3 mb-2">
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>

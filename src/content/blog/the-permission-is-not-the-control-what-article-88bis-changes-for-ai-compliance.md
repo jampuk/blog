@@ -30,14 +30,14 @@ The scope is broad. Development covers ingestion, pre-processing, feature engine
 
 The Council mandate adds a second expansion. Article 88bis(1) covers "a legitimate interest of the controller or a third party."[^2] That reflects the supply chain: data brokers, platform hosts, and enterprise vendors aggregate and license data to AI developers. It also creates a gap with draft Recital 33a, which remains focused on the controller's own interest and states that AI development does not, in itself, create an automatic or unchallengeable legitimate interest.[^2] Recitals are not operative, but courts use them to resolve ambiguity. The article and the recital are pulling in different directions, and that tension is a litigation surface.
 
-| Dimension | Commission draft: Article 88c (Nov 2025) | Council mandate: Article 88bis (Oct 2026) | EDPB/EDPS Joint Opinion 2/2026 |
-| --- | --- | --- | --- |
-| Legal basis | Statutory legitimate interest for AI development and operation under Article 6(1)(f) | Same pathway, subject to conditions and the baseline balancing test | Questions the need for a dedicated clause; Article 6(1)(f) already accommodates AI with a contextual assessment |
-| Beneficiaries | The controller's own interest | The controller's interest or a third party's interest | Opposes broad third-party licensing exemptions |
-| Scope | Development, training, testing, and operation | Same, including third-party data supply chains | Warns that technology-specific rules cut against Recital 15 neutrality |
-| Special-category data | New Article 9(2)(k) route with strict erasure | Erasure, or output suppression where erasure is technically infeasible | Calls for a narrow interpretation and evidence of technical impossibility |
-| Objection | Unconditional Article 21 objection as an absolute safeguard | Cross-references standard Article 21 and Article 24 duties | Warns that post-hoc opt-outs fail when data is memorized in model weights |
-| Recital alignment | Aligned with the original preamble | Tension with draft Recital 33a | Recitals cannot cure ambiguity in the operative article |
+| Dimension             | Commission draft: Article 88c (Nov 2025)                                             | Council mandate: Article 88bis (Oct 2026)                              | EDPB/EDPS Joint Opinion 2/2026                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Legal basis           | Statutory legitimate interest for AI development and operation under Article 6(1)(f) | Same pathway, subject to conditions and the baseline balancing test    | Questions the need for a dedicated clause; Article 6(1)(f) already accommodates AI with a contextual assessment |
+| Beneficiaries         | The controller's own interest                                                        | The controller's interest or a third party's interest                  | Opposes broad third-party licensing exemptions                                                                  |
+| Scope                 | Development, training, testing, and operation                                        | Same, including third-party data supply chains                         | Warns that technology-specific rules cut against Recital 15 neutrality                                          |
+| Special-category data | New Article 9(2)(k) route with strict erasure                                        | Erasure, or output suppression where erasure is technically infeasible | Calls for a narrow interpretation and evidence of technical impossibility                                       |
+| Objection             | Unconditional Article 21 objection as an absolute safeguard                          | Cross-references standard Article 21 and Article 24 duties             | Warns that post-hoc opt-outs fail when data is memorized in model weights                                       |
+| Recital alignment     | Aligned with the original preamble                                                   | Tension with draft Recital 33a                                         | Recitals cannot cure ambiguity in the operative article                                                         |
 
 The table is a snapshot, not a final text. The European Parliament's position and the trilogue outcome will decide which column survives. Every version keeps the same shape: a statutory permission attached to technical safeguards.
 
@@ -97,13 +97,13 @@ Web-scale corpora will contain health data, political opinions, trade union memb
 
 The sequence is classifier, review, deletion, verification, and only then suppression. The classifier runs before training. The deletion is verified against the dataset version, not assumed from a script exit code. The infeasibility assessment is specific: which data, which model, which constraint, and which alternative was rejected. "We could not find it" is not "it is not there."
 
-| Safeguard | What fails in practice | Minimum control | Evidence to retain |
-| --- | --- | --- | --- |
-| Dataset minimization | Scraped corpora accumulate identifiers and sensitive data because deletion is deferred | Source allowlists and denylists; classifiers at ingestion; deduplication; per-source necessity review | Source manifest; classifier version; rejection and sampling metrics |
+| Safeguard                  | What fails in practice                                                                   | Minimum control                                                                                                                       | Evidence to retain                                                         |
+| -------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Dataset minimization       | Scraped corpora accumulate identifiers and sensitive data because deletion is deferred   | Source allowlists and denylists; classifiers at ingestion; deduplication; per-source necessity review                                 | Source manifest; classifier version; rejection and sampling metrics        |
 | Residual output protection | A model reproduces memorized text or exposes data through extraction or prompt injection | Deduplication and regularization; differential privacy where appropriate; canaries; extraction probes; output filters and rate limits | Per-version memorization test results; red-team logs; filter configuration |
-| Transparency | A privacy notice describes categories, not the actual data path | Model and data cards; ROPA linked to dataset versions; objection instructions | Versioned cards; data lineage; change log |
-| Article 21 objection | The opt-out arrives after the data is in the weights, or never reaches the serving stack | Machine-readable endpoint; suppression store; propagation to training, retrieval, and serving; audit trail | Objection receipts; propagation logs; end-to-end test results |
-| Article 9 handling | Sensitive data is "handled" by a filter that cannot prove removal | Sensitive-data classifiers; hard deletion; output suppression when erasure is infeasible | Deletion reports; infeasibility assessment; suppression tests |
+| Transparency               | A privacy notice describes categories, not the actual data path                          | Model and data cards; ROPA linked to dataset versions; objection instructions                                                         | Versioned cards; data lineage; change log                                  |
+| Article 21 objection       | The opt-out arrives after the data is in the weights, or never reaches the serving stack | Machine-readable endpoint; suppression store; propagation to training, retrieval, and serving; audit trail                            | Objection receipts; propagation logs; end-to-end test results              |
+| Article 9 handling         | Sensitive data is "handled" by a filter that cannot prove removal                        | Sensitive-data classifiers; hard deletion; output suppression when erasure is infeasible                                              | Deletion reports; infeasibility assessment; suppression tests              |
 
 ## A four-stage control plane
 
@@ -174,13 +174,13 @@ A CE mark, a quality management system conformant with EN 18286, or an Article 5
 
 The timelines diverge as well. Changes to AI Act high-risk timelines, including the proposed shift to December 2027 under the separate AI Omnibus, do not move GDPR obligations.[^15] Data protection authorities enforce now. For global teams, the territorial point is simpler than the timeline: the GDPR follows the offer of goods or services to people in the EU, not the location of the training cluster.[^12] The weights do not have a jurisdiction; the service does. A team in Singapore, London, or San Francisco inherits the pipeline requirements as soon as its model serves European users.
 
-| Question | GDPR | EU AI Act |
-| --- | --- | --- |
-| May we process the data? | Article 6 and Article 9; DPA oversight | Not the question |
-| Is the system safe and conformant? | Not the question | Risk classification, quality management, technical documentation, market surveillance |
-| What must affected people be told? | Articles 12 to 15 transparency and access | Article 50 disclosure duties, where applicable |
-| How is risk assessed? | DPIA under Article 35 | Risk management under Article 9 and the quality management system |
-| What if something goes wrong? | Breach notification under Article 33 | Serious-incident reporting under Article 73 |
+| Question                           | GDPR                                      | EU AI Act                                                                             |
+| ---------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------- |
+| May we process the data?           | Article 6 and Article 9; DPA oversight    | Not the question                                                                      |
+| Is the system safe and conformant? | Not the question                          | Risk classification, quality management, technical documentation, market surveillance |
+| What must affected people be told? | Articles 12 to 15 transparency and access | Article 50 disclosure duties, where applicable                                        |
+| How is risk assessed?              | DPIA under Article 35                     | Risk management under Article 9 and the quality management system                     |
+| What if something goes wrong?      | Breach notification under Article 33      | Serious-incident reporting under Article 73                                           |
 
 Two regulators, two evidence files. The same dataset can appear in both, but the argument is different: in the GDPR file it is evidence of lawfulness and necessity; in the AI Act file it is evidence of data governance and risk control. Other frameworks, such as NIST AI RMF or ISO/IEC 42001, can organize the same evidence, but they do not decide lawfulness either. Do not let one file stand in for the other.
 
@@ -207,17 +207,31 @@ That is the compliance work the clause cannot do for you. It is also the work th
 ## Sources
 
 [^1]: European Commission, Proposal for a Regulation as regards the simplification of the digital legislative framework (Digital Omnibus), COM(2025) 837, 19 November 2025. https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837
+
 [^2]: Council of the European Union, Digital Omnibus mandate, ST 14756/26, October 2026. https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf
+
 [^3]: European Data Protection Board and European Data Protection Supervisor, Joint Opinion 2/2026 on the Digital Omnibus, 10 February 2026. https://www.edpb.europa.eu/system/files/2026-02/edpb_edps_jointopinion_202602_digitalomnibus_en.pdf
+
 [^4]: European Data Protection Board, Opinion 28/2024 on certain data protection aspects related to the processing of personal data in the context of AI models, December 2024. https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf
+
 [^5]: noyb, "AI: EU Member States approve 'digital expropriation' for AI companies." https://noyb.eu/en/ai-eu-member-states-approve-digital-expropriation-europeans-ai-companies
+
 [^6]: Considerati, "Article 88c GDPR: A New Route for AI Processing." https://www.considerati.com/publications/article-88c-gdpr-a-new-route-for-ai-processing/
+
 [^7]: European Law Blog, "A Tempting Shortcut: How the Digital Omnibus Would Re-engineer the GDPR." https://europeanlawblog.eu/a-tempting-shortcut-how-the-digital-omnibus-would-re/
+
 [^8]: IAPP, "EU Digital Omnibus amendments to GDPR to facilitate AI training miss the mark." https://iapp.org/news/a/eu-digital-omnibus-amendments-to-gdpr-to-facilitate-ai-training-miss-the-mark
+
 [^9]: Timelex, "One bus, many passengers: how the Digital Omnibus rewrites the EU digital rulebook." https://www.timelex.eu/en/blog/one-bus-many-passengers-how-digital-omnibus-rewrites-eu-digital-rulebook
+
 [^10]: CCBE, comments on the Digital Omnibus on AI and the Digital Omnibus on Data, March 2026. https://www.ccbe.eu/fileadmin/speciality_distribution/public/documents/IT_LAW/ITL_Position_papers/EN_ITL_20260327_CCBE-comments-on-Digital-Omnibus-on-AI-and-Digital-Omnibus-on-Data.pdf
+
 [^11]: European Law Institute, Proposed Revisions to the Digital Omnibus. https://www.europeanlawinstitute.eu/fileadmin/user_upload/p_eli/Publications/ELI_Response_-_Proposed_Revisions_to_the_Digital_Omnibus.pdf
+
 [^12]: Regulation (EU) 2016/679 (General Data Protection Regulation). https://eur-lex.europa.eu/eli/reg/2016/679/oj
+
 [^13]: Regulation (EU) 2024/1689 (Artificial Intelligence Act). https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+
 [^14]: noyb, Digital Omnibus Report, December 2025. https://noyb.eu/sites/default/files/2025-12/noyb%20Digital%20Omnibus%20Report%20V1.pdf
+
 [^15]: European Commission, AI Omnibus proposal, COM(2025) 836, 19 November 2025. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0836

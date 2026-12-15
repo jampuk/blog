@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Lockfile and deploy archives
+package-lock.json
+deploy*.zip
+
+# Static assets are copied as-is
+public/

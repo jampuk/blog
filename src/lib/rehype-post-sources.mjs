@@ -12,11 +12,7 @@ function textContent(node) {
 function addClass(node, className) {
   node.properties = node.properties || {};
   const existing = node.properties.className;
-  const classes = Array.isArray(existing)
-    ? existing
-    : existing
-      ? [existing]
-      : [];
+  const classes = Array.isArray(existing) ? existing : existing ? [existing] : [];
   if (!classes.includes(className)) classes.push(className);
   node.properties.className = classes;
 }

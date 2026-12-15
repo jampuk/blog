@@ -1,5 +1,5 @@
 ---
-import type { BlogPost } from "@lib/posts";
+import type { BlogPost } from '@lib/posts';
 
 interface Props {
   newer: BlogPost | null;
@@ -10,7 +10,11 @@ const { newer, older } = Astro.props;
 ---
 
 {(newer || older) && (
-  <nav class="mt-12 pt-8 rule-line grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="More notes" data-pagefind-ignore>
+  <nav
+    class="mt-12 pt-8 rule-line grid grid-cols-1 sm:grid-cols-2 gap-4"
+    aria-label="More notes"
+    data-pagefind-ignore
+  >
     <div class="text-left">
       {newer && (
         <a href={`/${newer.id}/`} class="block group" id="post-nav-newer">

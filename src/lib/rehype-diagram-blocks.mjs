@@ -14,7 +14,8 @@
  */
 
 const C4_KEYWORDS = /^C4(Context|Container|Component|Dynamic|Deployment)\b/m;
-const MERMAID_KEYWORDS = /^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram(-v2)?|erDiagram|journey|gantt|pie|gitGraph|mindmap|timeline|quadrantChart|sankey-beta|xychart-beta|packet-beta|kanban|architecture-beta)\b/m;
+const MERMAID_KEYWORDS =
+  /^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram(-v2)?|erDiagram|journey|gantt|pie|gitGraph|mindmap|timeline|quadrantChart|sankey-beta|xychart-beta|packet-beta|kanban|architecture-beta)\b/m;
 
 function textOf(node) {
   if (!node) return '';
@@ -31,23 +32,20 @@ export function rehypeDiagramBlocks() {
 
 function walkTree(node) {
   if (node.type === 'element' && node.tagName === 'pre') {
-    const codeEl = (node.children || []).find(
-      (c) => c.type === 'element' && c.tagName === 'code',
-    );
+    const codeEl = (node.children || []).find((c) => c.type === 'element' && c.tagName === 'code');
     const contentNode = codeEl || node;
     const rawCode = textOf(contentNode).trim();
 
     // Check language from both <pre data-language="..."> (Shiki output)
     // and <code class="language-..."> (standard markdown AST)
-    const preLang = (
-      node.properties?.['data-language'] ||
-      node.properties?.dataLanguage ||
-      ''
-    ).toString().toLowerCase();
+    const preLang = (node.properties?.['data-language'] || node.properties?.dataLanguage || '')
+      .toString()
+      .toLowerCase();
 
     const classLang = (
-      (codeEl?.properties?.className || node.properties?.className || [])
-        .find((c) => typeof c === 'string' && c.startsWith('language-')) ?? ''
+      (codeEl?.properties?.className || node.properties?.className || []).find(
+        (c) => typeof c === 'string' && c.startsWith('language-'),
+      ) ?? ''
     )
       .replace('language-', '')
       .toLowerCase();
@@ -59,10 +57,7 @@ function walkTree(node) {
       node.properties['data-diagram'] = 'mermaid';
       node.properties['data-diagram-code'] = rawCode;
       node.properties['data-language'] = 'mermaid';
-    } else if (
-      lang === 'c4' ||
-      C4_KEYWORDS.test(rawCode)
-    ) {
+    } else if (lang === 'c4' || C4_KEYWORDS.test(rawCode)) {
       node.properties = node.properties || {};
       node.properties['data-diagram'] = 'c4';
       node.properties['data-diagram-code'] = rawCode;

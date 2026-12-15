@@ -1,8 +1,8 @@
-import type { APIContext } from "astro";
-import { SITE } from "@data/site";
-import { trimSiteUrl } from "@lib/seo";
+import type { APIContext } from 'astro';
+import { SITE } from '@data/site';
+import { trimSiteUrl } from '@lib/seo';
 
-const PRODUCTION_URL = "https://read.jampuk.com";
+const PRODUCTION_URL = 'https://read.jampuk.com';
 
 export function GET(_context: APIContext) {
   const site = trimSiteUrl(SITE.url);
@@ -23,7 +23,7 @@ Disallow: /
 
   return new Response(body, {
     headers: {
-      "Content-Type": "text/plain; charset=utf-8",
+      'Content-Type': 'text/plain; charset=utf-8',
     },
   });
 }

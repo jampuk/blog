@@ -31,13 +31,13 @@ The [Extractor note](/document-intelligence-idempotent-by-construction-inside-th
 
 That difference changes what the service is allowed to assume:
 
-| Ingestion | Retrieval |
-| --- | --- |
-| Work may take minutes | Work must fit a request budget |
+| Ingestion                                     | Retrieval                                                           |
+| --------------------------------------------- | ------------------------------------------------------------------- |
+| Work may take minutes                         | Work must fit a request budget                                      |
 | Failures are retried, then recorded as events | Failures are returned to the caller or replaced by a partial answer |
-| Idempotency keys protect writes | There are no writes to protect |
-| The unit of work is a document | The unit of work is a question |
-| Correctness is judged after the fact | Usefulness is judged by the model on the next turn |
+| Idempotency keys protect writes               | There are no writes to protect                                      |
+| The unit of work is a document                | The unit of work is a question                                      |
+| Correctness is judged after the fact          | Usefulness is judged by the model on the next turn                  |
 
 The last row is the one that shapes the design. A search endpoint that returns nothing is not neutral. It teaches the agent that the workspace contains nothing relevant, and the agent will say so. A search endpoint that returns the wrong tenant's content is worse: the answer is fluent, specific, and about someone else.
 
@@ -47,14 +47,14 @@ So the Seeker has to be fast, and it has to be scoped. Everything else in this n
 
 The Seeker exposes five search endpoints and one schema endpoint. Four of them query a single backend. The fifth applies the query across all four.
 
-| Endpoint | Backend | Search mode | Returns |
-| --- | --- | --- | --- |
-| `POST /v1/tools/search-documents` | Weaviate `Element` | semantic search | Document excerpts with page and element metadata |
-| `POST /v1/tools/search-entities` | Weaviate `EntityVector` | semantic search | Structured workspace entities |
-| `POST /v1/tools/search-crawled-web` | Weaviate `CrawledPage` | semantic search; one result per page | The best available chunk from each crawled page |
-| `POST /v1/tools/search-graph` | Neo4j | Cypher graph query | Nodes and relationships |
-| `POST /v1/tools/search-all` | All four | unified search across all four stores | A unified, relevance-ordered hit list |
-| `GET /v1/tools/schema` | None | None | OpenAI function-calling schemas |
+| Endpoint                            | Backend                 | Search mode                           | Returns                                          |
+| ----------------------------------- | ----------------------- | ------------------------------------- | ------------------------------------------------ |
+| `POST /v1/tools/search-documents`   | Weaviate `Element`      | semantic search                       | Document excerpts with page and element metadata |
+| `POST /v1/tools/search-entities`    | Weaviate `EntityVector` | semantic search                       | Structured workspace entities                    |
+| `POST /v1/tools/search-crawled-web` | Weaviate `CrawledPage`  | semantic search; one result per page  | The best available chunk from each crawled page  |
+| `POST /v1/tools/search-graph`       | Neo4j                   | Cypher graph query                    | Nodes and relationships                          |
+| `POST /v1/tools/search-all`         | All four                | unified search across all four stores | A unified, relevance-ordered hit list            |
+| `GET /v1/tools/schema`              | None                    | None                                  | OpenAI function-calling schemas                  |
 
 Two health endpoints sit beside them: `GET /healthz` for Kubernetes and `GET /v1/health` for operators.
 
@@ -100,12 +100,12 @@ If the service grows a write path, a second graph store or a caching layer, the 
 
 The four backends are not interchangeable. They answer different questions, and the shape of the answer is part of the contract.
 
-| Store | Collection or label | Unit of retrieval | Best at | Weak at |
-| --- | --- | --- | --- | --- |
-| Weaviate `Element` | Indexed documents | Paragraph, heading, table, list item | Finding the passage that answers a question | Relationships between entities |
-| Weaviate `EntityVector` | Structured workspace entities | Entity record | Finding a thing by description | Traversing how things connect |
-| Weaviate `CrawledPage` | Public and auth-gated pages | Page chunk | Finding a page by meaning | Freshness, completeness across a site |
-| Neo4j | Extracted entities and relationships | Node plus relationship path | Multi-hop questions, named entities | Fuzzy semantic recall |
+| Store                   | Collection or label                  | Unit of retrieval                    | Best at                                     | Weak at                               |
+| ----------------------- | ------------------------------------ | ------------------------------------ | ------------------------------------------- | ------------------------------------- |
+| Weaviate `Element`      | Indexed documents                    | Paragraph, heading, table, list item | Finding the passage that answers a question | Relationships between entities        |
+| Weaviate `EntityVector` | Structured workspace entities        | Entity record                        | Finding a thing by description              | Traversing how things connect         |
+| Weaviate `CrawledPage`  | Public and auth-gated pages          | Page chunk                           | Finding a page by meaning                   | Freshness, completeness across a site |
+| Neo4j                   | Extracted entities and relationships | Node plus relationship path          | Multi-hop questions, named entities         | Fuzzy semantic recall                 |
 
 The `Element` collection is the [Indexer's](/document-intelligence-legible-by-construction-inside-the-indexer/) output. The graph is the [Extractor's](/document-intelligence-idempotent-by-construction-inside-the-extractor/) output. The Seeker is where those two build logs become an answer.
 
@@ -244,13 +244,13 @@ The other fields in a crawled page hit are there to help the agent judge the evi
 
 `search-all` is the endpoint that turns the Seeker from a set of tools into a retrieval layer. It takes one natural-language query and applies it across the enabled backends.
 
-| Field | Purpose |
-| --- | --- |
-| `query` | The semantic question |
-| `limit` | Bound on final results |
-| `candidates_per_source` | Bound on raw candidates per backend |
-| `sources` | Restrict to `documents`, `entities`, `web`, `graph`; null = all |
-| `min_certainty` | Optional floor for vector searches |
+| Field                   | Purpose                                                         |
+| ----------------------- | --------------------------------------------------------------- |
+| `query`                 | The semantic question                                           |
+| `limit`                 | Bound on final results                                          |
+| `candidates_per_source` | Bound on raw candidates per backend                             |
+| `sources`               | Restrict to `documents`, `entities`, `web`, `graph`; null = all |
+| `min_certainty`         | Optional floor for vector searches                              |
 
 Enabled sources are run in parallel where possible; one backend's failure must not fail the whole answer. The point is that latency is bounded by the slowest source, not the sum:
 
@@ -288,14 +288,14 @@ That is the right shape for an agent. A partial answer with an explicit provenan
 
 The four backends return four different shapes. A document hit has a page number and an element type. An entity hit has a collection name and a metadata object. A crawled page hit has a URL and a chunk index. A graph hit has labels and relationships. The relevance step needs a common text shape, so the merge step normalises them into one:
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `source` | string | `documents`, `entities`, `web` or `graph` |
-| `text` | string | Readable evidence used for ordering and display |
-| `certainty` | float or null | Original vector score; null for graph |
-| `rerank_score` | float | Relevance ordering signal; not comparable to raw vector score |
-| `source_label` | string | A human-readable citation label |
-| `raw` | object | The original backend result |
+| Field          | Type          | Meaning                                                       |
+| -------------- | ------------- | ------------------------------------------------------------- |
+| `source`       | string        | `documents`, `entities`, `web` or `graph`                     |
+| `text`         | string        | Readable evidence used for ordering and display               |
+| `certainty`    | float or null | Original vector score; null for graph                         |
+| `rerank_score` | float         | Relevance ordering signal; not comparable to raw vector score |
+| `source_label` | string        | A human-readable citation label                               |
+| `raw`          | object        | The original backend result                                   |
 
 The interesting conversion is the graph. A Neo4j result is a node and a set of relationships, not a passage. To make it comparable to a document excerpt, the adapter renders it as text:
 

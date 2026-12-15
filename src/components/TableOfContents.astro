@@ -17,7 +17,7 @@ const { items } = Astro.props;
     <p class="note-meta mb-3">// Contents</p>
     <ul class="toc-list">
       {items.map((item) => (
-        <li class={item.level === 3 ? "toc-h3" : ""}>
+        <li class={item.level === 3 ? 'toc-h3' : ''}>
           <a href={`#${item.id}`} class="toc-link" data-toc-id={item.id}>
             {item.text}
           </a>

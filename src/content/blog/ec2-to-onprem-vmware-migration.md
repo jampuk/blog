@@ -1,6 +1,6 @@
 ---
-title: "How we moved a legacy Rails app from EC2 to on-prem VMware"
-description: "A lift-and-shift in five moves: pinning an EOL Ruby/Passenger stack into containers, proving the old port was plain HTTP, and migrating MySQL with a ledger you can re-run."
+title: 'How we moved a legacy Rails app from EC2 to on-prem VMware'
+description: 'A lift-and-shift in five moves: pinning an EOL Ruby/Passenger stack into containers, proving the old port was plain HTTP, and migrating MySQL with a ledger you can re-run.'
 date: 2026-10-18
 draft: false
 cover: /images/uploads/ec2-to-onprem-vmware-migration.jpg
@@ -53,7 +53,7 @@ The details that matter are the boring ones. The database, app logs, app temp fi
 
 ## Retire the custom port
 
-The app was served on a non-standard port over plain HTTP. Before changing anything we proved it, with a TLS handshake probe against the port: the server answered a TLS ClientHello with plain HTTP bytes - *unknown protocol*, no peer certificate, cipher NONE. The only SSL configuration on the host was a stock, self-signed template that was never enabled for this app.
+The app was served on a non-standard port over plain HTTP. Before changing anything we proved it, with a TLS handshake probe against the port: the server answered a TLS ClientHello with plain HTTP bytes - _unknown protocol_, no peer certificate, cipher NONE. The only SSL configuration on the host was a stock, self-signed template that was never enabled for this app.
 
 The fix keeps the familiar port number but changes what travels over it. TLS terminates at a reverse proxy in front of the app, so the same port is now HTTPS; the app's own internal port is reachable only from the proxy, and nothing else is published.
 

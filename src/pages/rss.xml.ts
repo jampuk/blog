@@ -1,15 +1,15 @@
-import type { APIContext } from "astro";
-import { getPublishedPosts } from "@lib/posts";
-import { SITE } from "@data/site";
-import { trimSiteUrl } from "@lib/seo";
+import type { APIContext } from 'astro';
+import { getPublishedPosts } from '@lib/posts';
+import { SITE } from '@data/site';
+import { trimSiteUrl } from '@lib/seo';
 
 function escapeXml(value: string): string {
   return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 }
 
 export async function GET(_context: APIContext) {
@@ -22,7 +22,7 @@ export async function GET(_context: APIContext) {
       const url = `${site}/${post.id}/`;
       const categories = (post.data.tags ?? [])
         .map((tag) => `    <category>${escapeXml(tag)}</category>`)
-        .join("\n");
+        .join('\n');
 
       return `  <item>
     <title>${escapeXml(post.data.title)}</title>
@@ -33,7 +33,7 @@ export async function GET(_context: APIContext) {
 ${categories}
   </item>`;
     })
-    .join("\n");
+    .join('\n');
 
   const xml = `<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -41,7 +41,7 @@ ${categories}
     <title>${escapeXml(SITE.name)}</title>
     <link>${escapeXml(site)}/</link>
     <description>${escapeXml(SITE.description)}</description>
-    <language>${SITE.locale.replace("_", "-")}</language>
+    <language>${SITE.locale.replace('_', '-')}</language>
     <lastBuildDate>${lastBuild.toUTCString()}</lastBuildDate>
     <atom:link href="${escapeXml(site)}/rss.xml" rel="self" type="application/rss+xml" />
 ${items}
@@ -50,7 +50,7 @@ ${items}
 
   return new Response(xml, {
     headers: {
-      "Content-Type": "application/rss+xml; charset=utf-8",
+      'Content-Type': 'application/rss+xml; charset=utf-8',
     },
   });
 }

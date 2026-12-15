@@ -1,15 +1,15 @@
-import type { APIContext } from "astro";
-import { SITE } from "@data/site";
+import type { APIContext } from 'astro';
+import { SITE } from '@data/site';
 
-const PRODUCTION_URL = "https://read.jampuk.com";
+const PRODUCTION_URL = 'https://read.jampuk.com';
 
 export function GET(_context: APIContext) {
-  const site = SITE.url.replace(/\/+$/, "");
+  const site = SITE.url.replace(/\/+$/, '');
   const isProduction = site === PRODUCTION_URL;
 
   if (!isProduction) {
-    return new Response("humans.txt is not available in non-production environments.\n", {
-      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    return new Response('humans.txt is not available in non-production environments.\n', {
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
     });
   }
 
@@ -41,6 +41,6 @@ export function GET(_context: APIContext) {
 `;
 
   return new Response(body, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 }

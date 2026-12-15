@@ -1,10 +1,12 @@
-const siteUrl = (
-  import.meta.env.PUBLIC_SITE_URL?.trim() || 'https://read.jampuk.com'
-).replace(/\/+$/, '');
+const siteUrl = (import.meta.env.PUBLIC_SITE_URL?.trim() || 'https://read.jampuk.com').replace(
+  /\/+$/,
+  '',
+);
 
-const websiteUrl = (
-  import.meta.env.PUBLIC_WEBSITE_URL?.trim() || 'https://www.jampuk.com'
-).replace(/\/+$/, '');
+const websiteUrl = (import.meta.env.PUBLIC_WEBSITE_URL?.trim() || 'https://www.jampuk.com').replace(
+  /\/+$/,
+  '',
+);
 
 export const SITE = {
   name: 'Jampuk Read',
@@ -18,10 +20,7 @@ export const SITE = {
   // Twitter/X handle used for `twitter:site` / `twitter:creator` attribution.
   // Left empty until the company account exists.
   twitter: '',
-  sameAs: [
-    'https://www.linkedin.com/company/jampuk',
-    'https://github.com/jampuk',
-  ],
+  sameAs: ['https://www.linkedin.com/company/jampuk', 'https://github.com/jampuk'],
   volume: '01',
   company: {
     name: 'Jampuk Intelligence Systems',

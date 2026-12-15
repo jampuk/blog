@@ -1,7 +1,7 @@
 ---
-import Layout from "@layouts/Layout.astro";
-import { getAllTags } from "@lib/posts";
-import { humanizeTag } from "@lib/seo";
+import Layout from '@layouts/Layout.astro';
+import { getAllTags } from '@lib/posts';
+import { humanizeTag } from '@lib/seo';
 
 const tags = await getAllTags();
 ---
@@ -27,7 +27,7 @@ const tags = await getAllTags();
               {humanizeTag(tag)}
             </span>
             <span class="note-meta group-hover:text-tertiary transition-colors">
-              {count} note{count !== 1 ? "s" : ""}
+              {count} note{count !== 1 ? 's' : ''}
             </span>
           </a>
         ))}

@@ -22,32 +22,32 @@
 
 <script>
   (function () {
-    var btn = document.getElementById("scroll-to-top");
+    const btn = document.getElementById('scroll-to-top');
     if (!btn) return;
 
-    var threshold = 400;
-    var ticking = false;
+    const threshold = 400;
+    let ticking = false;
 
-    var update = function () {
-      var show = window.scrollY > threshold;
-      btn.classList.toggle("opacity-0", !show);
-      btn.classList.toggle("invisible", !show);
-      btn.classList.toggle("translate-y-2", !show);
+    const update = function () {
+      const show = window.scrollY > threshold;
+      btn.classList.toggle('opacity-0', !show);
+      btn.classList.toggle('invisible', !show);
+      btn.classList.toggle('translate-y-2', !show);
       ticking = false;
     };
 
-    var onScroll = function () {
+    const onScroll = function () {
       if (!ticking) {
         ticking = true;
         requestAnimationFrame(update);
       }
     };
 
-    addEventListener("scroll", onScroll, { passive: true });
-    addEventListener("resize", onScroll, { passive: true });
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll, { passive: true });
 
-    btn.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     update();

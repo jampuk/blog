@@ -23,9 +23,9 @@ This note walks the C4 levels — context, containers, components — and then t
 
 Platform31 is a codename for a client platform, and structurally it is one repository with three planes and a seam:
 
-- **Infrastructure** — cluster definitions, cloud credentials, Fleet bundles and Helm charts for the core platform components. *Declared.*
-- **Applications** — Helm charts and Fleet bundles for managed services we reuse across projects: Weaviate, Neo4j, MongoDB, PostgreSQL, Redis, Directus. *Configured.*
-- **Microservices** — source code for the business logic, each one a Python/FastAPI service following Clean Architecture. *Coded.*
+- **Infrastructure** — cluster definitions, cloud credentials, Fleet bundles and Helm charts for the core platform components. _Declared._
+- **Applications** — Helm charts and Fleet bundles for managed services we reuse across projects: Weaviate, Neo4j, MongoDB, PostgreSQL, Redis, Directus. _Configured._
+- **Microservices** — source code for the business logic, each one a Python/FastAPI service following Clean Architecture. _Coded._
 - **Dapr** — the seam between the last two: service discovery, state management, pub/sub and resiliency, so individual services do not have to implement any of it.
 
 The three planes are not a filing convention. Each has a different owner, a different failure mode and a different kind of change; keeping them apart is what stops a DevOps change from becoming a developer change, and it keeps the blast radius of each small.
@@ -126,14 +126,14 @@ Rel(microservices, onprem, "Deployed to")
 
 The mapping to the repository is intentionally one-to-one:
 
-| Container | Repository path | Contents |
-| --- | --- | --- |
-| Infrastructure | `/infrastructure` | Rancher cluster definitions, cloud credentials, Fleet bundles, Helm charts for core components |
-| Applications | `/applications` | Helm charts and Fleet bundles for managed services (Weaviate, Neo4j, MongoDB, PostgreSQL, Redis, Directus) |
-| Microservices | `/microservices` | Source code for microservices, each following Clean Architecture |
-| Dapr | (used across all) | Service-to-service communication, state management, pub/sub |
+| Container      | Repository path   | Contents                                                                                                   |
+| -------------- | ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| Infrastructure | `/infrastructure` | Rancher cluster definitions, cloud credentials, Fleet bundles, Helm charts for core components             |
+| Applications   | `/applications`   | Helm charts and Fleet bundles for managed services (Weaviate, Neo4j, MongoDB, PostgreSQL, Redis, Directus) |
+| Microservices  | `/microservices`  | Source code for microservices, each following Clean Architecture                                           |
+| Dapr           | (used across all) | Service-to-service communication, state management, pub/sub                                                |
 
-The reason this split matters: infrastructure and applications are *declared* (Helm + Fleet), microservices are *coded* (Python). The boundary between "what we configure" and "what we write" is the same boundary that separates a DevOps change from a developer change, and it keeps the blast radius of each small.
+The reason this split matters: infrastructure and applications are _declared_ (Helm + Fleet), microservices are _coded_ (Python). The boundary between "what we configure" and "what we write" is the same boundary that separates a DevOps change from a developer change, and it keeps the blast radius of each small.
 
 ## 5. The component view: one microservice
 
@@ -198,22 +198,22 @@ The rules that keep this honest: never expose `ADMIN_TOKEN` client-side or commi
 
 ## 7. Technology stack
 
-| Area | Choice |
-| --- | --- |
-| Language (microservices) | Python |
-| API framework | FastAPI |
-| UI framework | Reflex |
-| Service mesh | Dapr (service-to-service, state, pub/sub) |
-| Containerization | Docker |
-| Orchestration | Kubernetes (K8s) |
-| Cluster management | Rancher |
-| GitOps | Rancher Fleet |
-| CI/CD | GitHub Actions + Google Cloud Build |
-| Container registry | Harbor (private, Let's Encrypt TLS) |
-| IaC | Helm charts, Rancher cluster definitions |
-| Databases | MongoDB, Neo4j, PostgreSQL, Redis |
-| API management | Directus (headless CMS) |
-| Search | Weaviate (vector search) |
+| Area                     | Choice                                    |
+| ------------------------ | ----------------------------------------- |
+| Language (microservices) | Python                                    |
+| API framework            | FastAPI                                   |
+| UI framework             | Reflex                                    |
+| Service mesh             | Dapr (service-to-service, state, pub/sub) |
+| Containerization         | Docker                                    |
+| Orchestration            | Kubernetes (K8s)                          |
+| Cluster management       | Rancher                                   |
+| GitOps                   | Rancher Fleet                             |
+| CI/CD                    | GitHub Actions + Google Cloud Build       |
+| Container registry       | Harbor (private, Let's Encrypt TLS)       |
+| IaC                      | Helm charts, Rancher cluster definitions  |
+| Databases                | MongoDB, Neo4j, PostgreSQL, Redis         |
+| API management           | Directus (headless CMS)                   |
+| Search                   | Weaviate (vector search)                  |
 
 The stack is deliberately boring. Every choice is either a CNCF standard or a managed service we can hand over. The point is not novelty; it is that a new engineer can read the repository and know where everything lives.
 

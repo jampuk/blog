@@ -1,6 +1,6 @@
 ---
-title: "How this notebook ships: GitOps, Pagefind search, Sveltia CMS, and Cloudflare Pages"
-description: "A build log of the notebook itself: Markdown in a GitHub repo, Sveltia CMS committing straight to main, a Pagefind index compiled into the static build, and Cloudflare Pages turning every push into read.jampuk.com."
+title: 'How this notebook ships: GitOps, Pagefind search, Sveltia CMS, and Cloudflare Pages'
+description: 'A build log of the notebook itself: Markdown in a GitHub repo, Sveltia CMS committing straight to main, a Pagefind index compiled into the static build, and Cloudflare Pages turning every push into read.jampuk.com.'
 date: 2026-10-16
 draft: false
 cover: /images/uploads/how-this-notebook-ships.jpg
