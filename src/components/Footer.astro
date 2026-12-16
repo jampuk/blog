@@ -1,6 +1,5 @@
 ---
 import Logo from '@components/Logo.astro';
-import { CONSENT_EVENT } from '@lib/consent';
 import { SITE } from '@data/site';
 
 const WEBSITE_URL = SITE.websiteUrl;
@@ -131,7 +130,7 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
           <span class="text-on-surface/30">|</span>
           <button
             type="button"
-            onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+            id="footer-back-to-top"
             class="inline-flex items-center gap-1 hover:text-accent-amber transition-colors duration-200 cursor-pointer"
             aria-label="Back to top"
           >
@@ -143,7 +142,15 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
   </div>
 </footer>
 
-{gaId && <script is:inline define:vars={{ CONSENT_EVENT }}>
+<script>
+  document.getElementById('footer-back-to-top')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+{gaId && <script>
+  import { CONSENT_EVENT } from '@lib/consent';
+
   document.querySelectorAll('[data-consent-trigger]').forEach(function (el) {
     el.addEventListener('click', function () {
       window.dispatchEvent(new CustomEvent(CONSENT_EVENT));

@@ -14,52 +14,16 @@ interface Props {
   images: CrossfadeImage[];
   class?: string;
   loading?: 'eager' | 'lazy';
+  /** Retained for API compatibility; the CSS crossfade is tuned for 4 images. */
   interval?: number;
 }
 
-const { images, class: className, loading = 'lazy', interval = 4 } = Astro.props;
-
-const count = images.length;
-const total = interval * count;
-const slot = 100 / count;
-const fade = slot * 0.25;
-
-const css = `
-.crossfade-layer {
-  opacity: 0;
-  animation: crossfade ${total}s ease-in-out infinite;
-}
-
-.crossfade-layer:first-child {
-  opacity: 1;
-}
-
-@keyframes crossfade {
-  0% { opacity: 1; }
-  ${slot - fade}% { opacity: 1; }
-  ${slot}% { opacity: 0; }
-  ${100 - fade}% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .crossfade-layer {
-    animation: none;
-    opacity: 0;
-  }
-  .crossfade-layer:first-child {
-    opacity: 1;
-  }
-}
-`;
+const { images, class: className, loading = 'lazy' } = Astro.props;
 ---
 
 <div class:list={['absolute inset-0', className]}>
   {images.map((img, i) => (
-    <div
-      class:list={['absolute inset-0 crossfade-layer']}
-      style={`animation-delay: -${i * interval}s`}
-    >
+    <div class:list={['absolute inset-0 crossfade-layer']}>
       <Image
         src={img.src}
         alt={img.alt}
@@ -72,4 +36,52 @@ const css = `
   ))}
 </div>
 
-<style set:html={css} />
+<style>
+  /* Strict CSP: this is a processed (externalized) stylesheet, not an inline
+     `<style set:html>`. Four layers, 4s apart, 16s cycle. */
+  .crossfade-layer {
+    opacity: 0;
+    animation: crossfade 16s ease-in-out infinite;
+  }
+
+  .crossfade-layer:nth-child(1) {
+    animation-delay: 0s;
+  }
+  .crossfade-layer:nth-child(2) {
+    animation-delay: -4s;
+  }
+  .crossfade-layer:nth-child(3) {
+    animation-delay: -8s;
+  }
+  .crossfade-layer:nth-child(4) {
+    animation-delay: -12s;
+  }
+
+  @keyframes crossfade {
+    0% {
+      opacity: 1;
+    }
+    18.75% {
+      opacity: 1;
+    }
+    25% {
+      opacity: 0;
+    }
+    93.75% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .crossfade-layer {
+      animation: none;
+      opacity: 0;
+    }
+    .crossfade-layer:nth-child(1) {
+      opacity: 1;
+    }
+  }
+</style>

@@ -83,7 +83,7 @@ Do not hand-edit generated `dist/` files or CMS upload binaries in `public/image
 | Location                               | Purpose                                                                   |
 | -------------------------------------- | ------------------------------------------------------------------------- |
 | `DESIGN.md`                            | Editorial design system and visual conventions                            |
-| `astro.config.mjs`                     | Static output, sitemap, Partytown, Tailwind, and Markdown processing      |
+| `astro.config.mjs`                     | Static output, sitemap, Tailwind, and Markdown processing                 |
 | `public/admin/`                        | Sveltia CMS shell and configuration; excluded from the sitemap            |
 | `public/_headers`, `public/_redirects` | Hosting headers and legacy redirects                                      |
 | `public/images/og-image.jpg`           | Default social preview image                                              |
@@ -203,20 +203,18 @@ The subscription modal lets readers copy the RSS feed URL or open it in **Feedly
 
 ## Analytics and consent
 
-Google Analytics 4 runs in a **Partytown worker**, configured through `PUBLIC_GA_MEASUREMENT_ID`. An empty value disables both GA4 and the consent banner.
+Google Analytics 4 loads on the **main thread** (`gtag.js`, no Partytown), configured through `PUBLIC_GA_MEASUREMENT_ID`. An empty value disables both GA4 and the consent banner.
 
 <details>
-<summary><strong>Implementation details and forwarding rules</strong></summary>
+<summary><strong>Implementation details</strong></summary>
 
-`src/layouts/Layout.astro` injects:
+When a measurement ID is set, `src/layouts/Layout.astro` renders:
 
-1. A main-thread `gtag` shim that pushes calls into `window.dataLayer`.
-2. The GA4 `gtag.js` script with `type="text/partytown"`.
-3. A worker bootstrap that sets Consent Mode v2 defaults and applies any stored consent decision **before** `gtag("config")`.
+1. `src/scripts/gtag-shim.js` - a main-thread `gtag` shim that pushes calls into `window.dataLayer`.
+2. The Google `gtag.js` script (`async`) from `googletagmanager.com`.
+3. `src/scripts/ga4-consent.js` - Consent Mode v2 defaults, the stored decision, and `gtag("config")`.
 
-Consent defaults are granted globally and denied for the EEA/UK. The fixed bottom banner in `src/components/ConsentBanner.astro` stores the reader's choice in `localStorage` under `jampuk-read-consent` and sends `gtag("consent", "update")` on accept or reject. The footer's **Cookie settings** link re-opens the banner.
-
-**Forward only `dataLayer.push`.** Adding `gtag` to Partytown's `forward` list would bounce calls back to the main thread and create a loop.
+Consent defaults are granted globally and denied for the EEA/UK. The fixed bottom banner in `src/components/ConsentBanner.astro` stores the reader's choice in `localStorage` under `jampuk-read-consent` and sends `gtag("consent", "update")` on accept or reject. The footer's **Cookie settings** link re-opens the banner. All GA code is external modules - no inline scripts and no Partytown worker.
 
 </details>
 

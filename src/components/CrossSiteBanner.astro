@@ -139,7 +139,7 @@
       }
     };
 
-    // Analytics rides the existing gtag shim (Partytown-forwarded when the
+    // Analytics rides the existing gtag shim (GA4 on the main thread when the
     // measurement ID is configured; silently absent otherwise).
     const track = (event: string, from: string) => {
       try {

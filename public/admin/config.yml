@@ -1,7 +1,7 @@
 # Sveltia CMS config for Jampuk Read.
 # IMPORTANT: keep site_url identical to the PUBLIC_SITE_URL env var
 # in Cloudflare Pages (default https://read.jampuk.com).
-# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.8.0/schema/sveltia-cms.json
 app_title: Jampuk Read CMS
 
 backend:

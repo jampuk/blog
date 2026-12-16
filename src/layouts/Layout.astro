@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import '../styles/fonts.css';
+import '../styles/prism.css';
 import Logo from '@components/Logo.astro';
 import Footer from '@components/Footer.astro';
 import ConsentBanner from '@components/ConsentBanner.astro';
@@ -10,7 +12,6 @@ import ScrollToTop from '@components/ScrollToTop.astro';
 import Toast from '@components/Toast.astro';
 import MetaStrip from '@components/MetaStrip.astro';
 import Seo from '@components/Seo.astro';
-import { CONSENT_STORAGE_KEY } from '@lib/consent';
 import { SITE } from '@data/site';
 import { canonicalUrl } from '@lib/seo';
 
@@ -111,85 +112,18 @@ const canonicalURL = noindex || !IS_PRODUCTION ? '' : canonicalUrl(Astro.url.pat
       title={SITE_NAME}
       href={`${SITE.url}/rss.xml`}
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    {/* Fonts: self-hosted via src/styles/fonts.css + public/fonts. */}
     {gaId && (
       <Fragment>
-        {/* Main-thread gtag shim. `window.dataLayer.push` is patched by
-            Partytown to forward every command into the worker, so the
-            consent banner can update consent without touching gtag.js
-            directly. */}
-        <script is:inline>
-          window.dataLayer = window.dataLayer || [];
-          window.gtag =
-            window.gtag ||
-            function (...args) {
-              window.dataLayer.push(args);
-            };
+        {/* Main-thread gtag shim (externalized for strict CSP). */}
+        <script>
+          import '../scripts/gtag-shim.js';
         </script>
-
-        {/* gtag.js is fetched and executed inside the Partytown web worker */}
-        <script
-          type="text/partytown"
-          is:inline
-          src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-        ></script>
-
-        {/* The bootstrap MUST also run inside the worker (official Partytown
-            recipe) so consent defaults precede config against the worker's
-            own dataLayer. A previously stored decision is read from
-            localStorage (proxied back to the main thread) and applied before
-            the config call, so the very first hit carries the right state. */}
-        <script
-          type="text/partytown"
-          is:inline
-          define:vars={{ gaId, CONSENT_STORAGE_KEY }}
-          id="ga-consent-defaults"
-        >
-          window.dataLayer = window.dataLayer || [];
-          function gtag(...args) {
-            window.dataLayer.push(args);
-          }
-          // Global default: granted
-          gtag('consent', 'default', {
-            ad_storage: 'granted',
-            ad_user_data: 'granted',
-            ad_personalization: 'granted',
-            analytics_storage: 'granted',
-            functionality_storage: 'granted',
-            security_storage: 'granted',
-            wait_for_update: 500,
-          });
-          // Restricted default for EEA / UK until explicit consent
-          gtag('consent', 'default', {
-            ad_storage: 'denied',
-            ad_user_data: 'denied',
-            ad_personalization: 'denied',
-            analytics_storage: 'denied',
-            wait_for_update: 500,
-            region: ['EEA', 'UK'],
-          });
-          // Apply a stored decision (if any) before config
-          let stored = null;
-          try {
-            stored = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-          } catch {
-            /* storage unavailable */
-          }
-          if (stored === 'granted' || stored === 'denied') {
-            gtag('consent', 'update', {
-              ad_storage: stored,
-              ad_user_data: stored,
-              ad_personalization: stored,
-              analytics_storage: stored,
-            });
-          }
-          gtag('js', new Date());
-          gtag('config', gaId);
+        {/* Google tag `gtag.js`, loaded on the main thread (no Partytown). */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        {/* Consent Mode v2 defaults + stored choice + `config`. */}
+        <script>
+          import '../scripts/ga4-consent.js';
         </script>
       </Fragment>
     )}

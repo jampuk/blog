@@ -1,0 +1,86 @@
+/* Prism token theme for the blog.
+ *
+ * Astro's `markdown.syntaxHighlight: 'prism'` emits CSS classes instead of
+ * Shiki's inline `style` attributes, so strict `style-src` stays satisfied.
+ * Palette adapted to the Jampuk dark editorial theme (Tokyo-Night-like hues).
+ */
+
+.prose-note pre code,
+.prose-note code[class*='language-'] {
+  color: #c0caf5;
+  text-shadow: none;
+}
+
+.prose-note .token.comment,
+.prose-note .token.prolog,
+.prose-note .token.doctype,
+.prose-note .token.cdata {
+  color: #565f89;
+  font-style: italic;
+}
+
+.prose-note .token.punctuation {
+  color: #89ddff;
+}
+
+.prose-note .token.namespace {
+  opacity: 0.7;
+}
+
+.prose-note .token.property,
+.prose-note .token.tag,
+.prose-note .token.constant,
+.prose-note .token.symbol,
+.prose-note .token.deleted {
+  color: #f7768e;
+}
+
+.prose-note .token.boolean,
+.prose-note .token.number {
+  color: #ff9e64;
+}
+
+.prose-note .token.selector,
+.prose-note .token.attr-name,
+.prose-note .token.string,
+.prose-note .token.char,
+.prose-note .token.builtin,
+.prose-note .token.inserted {
+  color: #9ece6a;
+}
+
+.prose-note .token.operator,
+.prose-note .token.entity,
+.prose-note .token.url {
+  color: #89ddff;
+}
+
+.prose-note .token.atrule,
+.prose-note .token.attr-value,
+.prose-note .token.keyword {
+  color: #bb9af7;
+}
+
+.prose-note .token.function,
+.prose-note .token.class-name {
+  color: #7aa2f7;
+}
+
+.prose-note .token.regex,
+.prose-note .token.important,
+.prose-note .token.variable {
+  color: #e0af68;
+}
+
+.prose-note .token.important,
+.prose-note .token.bold {
+  font-weight: 700;
+}
+
+.prose-note .token.italic {
+  font-style: italic;
+}
+
+.prose-note .token.entity {
+  cursor: help;
+}

@@ -1,14 +1,54 @@
-/admin/*
-  X-Frame-Options: SAMEORIGIN
-  X-Robots-Tag: noindex, nofollow
+# Advisory 4: strict CSP + security headers.
+#
+# `script-src` is strict: no `unsafe-inline`, no `unsafe-eval`.
+# `wasm-unsafe-eval` is scoped to Pagefind's WASM search only.
+# GA4 loads on the main thread (no Partytown), so Google hosts are allowed
+# for `gtag.js` and its collection endpoints only.
+#
+# `style-src` keeps the documented scoped exception (same as docs/): Mermaid
+# renders SVG with embedded `<style>` elements and style attributes at
+# runtime, which cannot be externalized without a build-time transform.
+# Everything else is externalized (Prism classes, external stylesheets).
+#
+# Rules apply in file order and duplicate header values are joined, so the
+# broader `/*` rule must come before the `/admin/*` rule, which detaches and
+# re-sets the CSP and X-Frame-Options for the CMS.
+#
+# `_headers`/CSP are browser hardening, not authorization: this site has no
+# backend API (assets-only Worker), and /admin authorization is GitHub's.
+
 /*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com; script-src-elem 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com https://stats.g.doubleclick.net; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.google.com https://*.g.doubleclick.net https://analytics.google.com https://stats.g.doubleclick.net https://region1.google-analytics.com https://region1.analytics.google.com; media-src 'self'; manifest-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=(), accelerometer=(), gyroscope=(), magnetometer=(), display-capture=(), fullscreen=(self)
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
 /images/uploads/*
   Cache-Control: public, max-age=31536000, immutable
+
 /pagefind/*
   Cache-Control: public, max-age=3600, must-revalidate
+
+/fonts/*
+  Cache-Control: public, max-age=86400
+
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Sveltia CMS (pinned unpkg build): vendor exception scoped to /admin only.
+# `script-src` stays strict (no unsafe-inline/unsafe-eval); the style
+# relaxation is for the vendor UI. GitHub is the authorization boundary.
+/admin/*
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://unpkg.com; script-src-elem 'self' https://unpkg.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://unpkg.com; style-src-elem 'self' 'unsafe-inline' https://unpkg.com; style-src-attr 'unsafe-inline'; img-src 'self' data: https://*.githubusercontent.com https://unpkg.com; font-src 'self' data: https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://api.github.com https://www.githubstatus.com https://unpkg.com https://cdn.jsdelivr.net; worker-src 'self' blob:; child-src 'self' blob:; frame-src blob:; upgrade-insecure-requests
+  X-Frame-Options: SAMEORIGIN
+  X-Robots-Tag: noindex, nofollow

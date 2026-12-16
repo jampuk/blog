@@ -3,8 +3,6 @@
 // Only renders when a GA Measurement ID is configured via env var.
 // Same contract as the website ConsentBanner: the stored decision is applied
 // to GA via `gtag("consent", "update")` and the banner is a fixed bottom bar.
-import { CONSENT_STORAGE_KEY, CONSENT_EVENT } from '@lib/consent';
-
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 ---
 
@@ -41,7 +39,9 @@ const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
       </div>
     </div>
 
-    <script is:inline define:vars={{ CONSENT_STORAGE_KEY, CONSENT_EVENT }}>
+    <script>
+      import { CONSENT_STORAGE_KEY, CONSENT_EVENT } from '@lib/consent';
+
       (function () {
         const banner = document.getElementById('consent-banner');
         if (!banner) return;

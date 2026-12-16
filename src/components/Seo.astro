@@ -98,6 +98,20 @@ if (ogType === 'article') {
     }),
   );
 }
+
+/**
+ * `JSON.stringify` does not escape `/`, `<`, `>`, `&`, U+2028/U+2029, so a
+ * value containing `</script>` could break out of the JSON-LD block. Escape
+ * those as Unicode sequences; valid JSON, identical semantics.
+ */
+function jsonLdSafe(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
 ---
 
 <title>{title}</title>
@@ -140,5 +154,5 @@ if (ogType === 'article') {
 <meta name="twitter:image:alt" content={ogImageAlt} />
 <script
   type="application/ld+json"
-  set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd })}
+  set:html={jsonLdSafe({ '@context': 'https://schema.org', '@graph': jsonLd })}
 />

@@ -1,6 +1,5 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
-import partytown from '@astrojs/partytown';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import fs from 'node:fs';
@@ -73,15 +72,6 @@ function isExcluded(pathname) {
 export default defineConfig({
   site,
   integrations: [
-    partytown({
-      config: {
-        // Forward GA4 commands from the main thread into the Partytown worker.
-        // Only `dataLayer.push` is forwarded: the main-thread `gtag` shim pushes
-        // into `window.dataLayer`, so forwarding `gtag` as well would bounce the
-        // call back to the main thread and loop.
-        forward: ['dataLayer.push'],
-      },
-    }),
     sitemap({
       filter: (page) => !isExcluded(new URL(page).pathname),
       serialize: (item) => {
@@ -99,6 +89,11 @@ export default defineConfig({
     }),
   ],
   output: 'static',
+  build: {
+    // Strict CSP (`style-src`): emit all processed `<style>` output as external
+    // stylesheets, never inline `<style>` elements.
+    inlineStylesheets: 'never',
+  },
   vite: {
     // Tailwind v4 is wired through the Vite plugin (postcss.config.mjs is gone).
     plugins: [tailwindcss()],
@@ -109,8 +104,8 @@ export default defineConfig({
     processor: unified({
       rehypePlugins: [rehypePostSources, rehypeImageMetadata, rehypeDiagramBlocks],
     }),
-    shikiConfig: {
-      theme: 'tokyo-night',
-    },
+    // Prism emits CSS classes (styled by src/styles/prism.css) instead of
+    // Shiki's inline `style` attributes, which strict `style-src` blocks.
+    syntaxHighlight: 'prism',
   },
 });
