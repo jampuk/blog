@@ -210,9 +210,8 @@ Google Analytics 4 loads on the **main thread** (`gtag.js`, no Partytown), confi
 
 When a measurement ID is set, `src/layouts/Layout.astro` renders:
 
-1. `src/scripts/gtag-shim.js` - a main-thread `gtag` shim that pushes calls into `window.dataLayer`.
-2. The Google `gtag.js` script (`async`) from `googletagmanager.com`.
-3. `src/scripts/ga4-consent.js` - Consent Mode v2 defaults, the stored decision, and `gtag("config")`.
+1. The Google `gtag.js` script (`async`) from `googletagmanager.com`.
+2. `src/scripts/ga4-consent.js` - the main-thread `gtag` shim (queues calls into `window.dataLayer`), Consent Mode v2 defaults, the stored decision, and `gtag("config")`. The shim lives in the same module so it always runs before the consent calls.
 
 Consent defaults are granted globally and denied for the EEA/UK. The fixed bottom banner in `src/components/ConsentBanner.astro` stores the reader's choice in `localStorage` under `jampuk-read-consent` and sends `gtag("consent", "update")` on accept or reject. The footer's **Cookie settings** link re-opens the banner. All GA code is external modules - no inline scripts and no Partytown worker.
 

@@ -1,9 +1,21 @@
 /**
  * GA4 Consent Mode v2 bootstrap (externalized; no `is:inline`, no `define:vars`,
- * no generated inline script). Load `gtag-shim.js` first, then Google `gtag.js`,
- * then this module. Consent defaults + stored choice are sent before `config`.
+ * no generated inline script). The gtag shim is merged into this module (below)
+ * so its execution cannot be reordered ahead of the shim: calls queue into
+ * `window.dataLayer` until Google `gtag.js` loads and drains them. Consent
+ * defaults + stored choice are sent before `config`.
  */
 import { CONSENT_STORAGE_KEY } from '@lib/consent';
+
+// Main-thread gtag shim: page code (consent banner, cross-site banner) calls
+// `window.gtag` before `gtag.js` loads; queue those calls in `dataLayer`.
+// Guarded so a real `gtag` from an already-loaded `gtag.js` is kept.
+window.dataLayer = window.dataLayer || [];
+window.gtag =
+  window.gtag ||
+  function () {
+    window.dataLayer.push(arguments);
+  };
 
 const GTAG_SCRIPT_SELECTOR = 'script[src^="https://www.googletagmanager.com/gtag/js?id="]';
 

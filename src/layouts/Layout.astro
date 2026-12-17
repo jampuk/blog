@@ -115,13 +115,9 @@ const canonicalURL = noindex || !IS_PRODUCTION ? '' : canonicalUrl(Astro.url.pat
     {/* Fonts: self-hosted via src/styles/fonts.css + public/fonts. */}
     {gaId && (
       <Fragment>
-        {/* Main-thread gtag shim (externalized for strict CSP). */}
-        <script>
-          import '../scripts/gtag-shim.js';
-        </script>
         {/* Google tag `gtag.js`, loaded on the main thread (no Partytown). */}
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-        {/* Consent Mode v2 defaults + stored choice + `config`. */}
+        {/* gtag shim + Consent Mode v2 defaults/stored choice + `config`. */}
         <script>
           import '../scripts/ga4-consent.js';
         </script>
