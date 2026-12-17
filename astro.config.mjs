@@ -97,6 +97,13 @@ export default defineConfig({
   vite: {
     // Tailwind v4 is wired through the Vite plugin (postcss.config.mjs is gone).
     plugins: [tailwindcss()],
+    build: {
+      // Strict CSP (`script-src`): never inline bundled `<script>` output.
+      // Astro inlines small import-free scripts (below assetsInlineLimit) into
+      // the HTML by default, which `script-src 'self'` blocks. 0 forces every
+      // processed script to an external `/_astro/*.js` module.
+      assetsInlineLimit: 0,
+    },
   },
   markdown: {
     // Astro 7 defaults to the SAtteri pipeline; opt back into the
