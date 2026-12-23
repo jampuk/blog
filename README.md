@@ -188,7 +188,7 @@ docker run --rm -v "$PWD:/app" -w /app node:24-alpine npm audit --omit=dev --aud
 
 ### Search
 
-**Pagefind** indexes the static site after Astro finishes building. The build script runs `astro build && pagefind --site dist`.
+**Pagefind** indexes the static site after Astro finishes building. The build script runs `node scripts/generate-og-images.mjs && astro build && pagefind --site dist`, generating WhatsApp-safe OG JPEGs before Astro copies `public/` into `dist/`.
 
 - Only post articles marked with `data-pagefind-body` are indexed. The CMS shell and error pages are excluded.
 - `src/components/SearchModal.astro` provides header search with `/` and `Ctrl/Cmd+K` shortcuts.

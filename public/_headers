@@ -31,6 +31,14 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Link-preview renderers (WhatsApp/Meta, Slack, social cards) fetch OG images
+# cross-origin from a browser context. CORP: same-origin on /* causes them to
+# drop the image and fall back to the site favicon. HTML stays same-origin;
+# only public images opt into cross-origin embedding.
+/images/*
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+
 /images/uploads/*
   Cache-Control: public, max-age=31536000, immutable
 

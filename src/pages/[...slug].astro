@@ -1,10 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '@layouts/Layout.astro';
-import { SITE } from '@data/site';
 import { formatDate, getNoteNumber, estimateReadingTime, getAdjacentPosts } from '@lib/posts';
 import { humanizeTag } from '@lib/seo';
 import { publicImageDimensions } from '@lib/image-dimensions';
+import { postOgImage } from '@lib/og';
 import Colophon from '@components/Colophon.astro';
 import PostNav from '@components/PostNav.astro';
 import AuthorSnippet from '@components/AuthorSnippet.astro';
@@ -42,6 +42,7 @@ const wordCount = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
 const { newer, older } = await getAdjacentPosts(post);
 
 const cover = await publicImageDimensions(post.data.cover);
+const og = postOgImage(post.id, post.data.cover);
 const modifiedTime = (post.data.updated ?? post.data.date).toISOString();
 
 const tocItems: TocItem[] = headings
@@ -59,7 +60,7 @@ const tocItems: TocItem[] = headings
 <Layout
   title={post.data.title}
   description={post.data.description}
-  ogImage={post.data.cover ?? SITE.ogImage}
+  ogImage={og.path}
   ogImageAlt={post.data.coverAlt ?? post.data.title}
   ogType="article"
   publishedTime={post.data.date.toISOString()}
@@ -68,8 +69,8 @@ const tocItems: TocItem[] = headings
   section={post.data.tags?.[0] ? humanizeTag(post.data.tags[0]) : undefined}
   wordCount={wordCount}
   readingMinutes={readingTime}
-  imageWidth={cover?.width}
-  imageHeight={cover?.height}
+  imageWidth={og.width ?? cover?.width}
+  imageHeight={og.height ?? cover?.height}
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
     <div class="lg:grid lg:grid-cols-[220px_1fr] lg:gap-16">

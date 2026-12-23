@@ -36,10 +36,12 @@ RUN npm ci --ignore-scripts
 # Configuration and sources (wrangler.jsonc feeds the deploy dry-run below)
 COPY astro.config.mjs tsconfig.json wrangler.jsonc ./
 COPY public/ ./public/
+COPY scripts/ ./scripts/
 COPY src/ ./src/
 
-# `npm run build` runs `astro build` and then the Pagefind index - the build
-# half of the Cloudflare Pages build command.
+# `npm run build` generates WhatsApp-safe OG images, runs `astro build`, and
+# then builds the Pagefind index - the build half of the Cloudflare Pages build
+# command.
 RUN npm run build
 
 # Mirror the Cloudflare deploy command in validation-only mode: parse

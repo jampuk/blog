@@ -54,10 +54,12 @@ Two sharp edges are worth recording. Sveltia writes a value for every field it i
 
 Search on most sites is a service: a hosted index, an API key, a bill that scales with queries. This notebook needed none of that, so it uses [Pagefind](https://pagefind.app/), which inverts the problem. Instead of indexing content into someone else's cloud, Pagefind indexes the finished site and writes a static index back into it.
 
-It runs as a second step in the build:
+It runs as the final step in the build:
 
 ```json
-"build": "astro build && pagefind --site dist"
+{
+  "build": "node scripts/generate-og-images.mjs && astro build && pagefind --site dist"
+}
 ```
 
 After Astro has written the HTML, Pagefind crawls `dist/`, compiles the index, and drops it at `dist/pagefind/`. The index is a build artifact like any other, so it is always in sync with the content that produced it.

@@ -16,6 +16,7 @@ bun.lock
 # Build output
 dist/
 .astro/
+public/images/og/
 
 # Deployment archive
 deploy.zip
